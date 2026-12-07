@@ -11,11 +11,10 @@ cmds = [
 cmds = [
   "npm run build",
   "rm -rf public/storage",
-  "ln -sfn ../storage/app/public public/storage",
   "php artisan config:clear",
   "php artisan route:clear",
   "php artisan view:clear"
 ]
 
 [start]
-cmd = "rm -rf public/storage && ln -sfn ../storage/app/public public/storage && php artisan migrate --force && php artisan serve --host=0.0.0.0 --port=${PORT:-8080}"
+cmd = "rm -rf public/storage && php artisan migrate --force && php artisan serve --host=0.0.0.0 --port=${PORT:-8080}"
