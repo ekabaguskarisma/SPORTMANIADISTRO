@@ -196,16 +196,24 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::delete('/vouchers/{voucher}', [StoreFeatureController::class, 'destroyVoucher'])->name('vouchers.destroy');
 });
 
-// Fallback penyaji file media dari storage/app/public agar gambar tetap tampil di Railway
+// Fallback penyaji file media agar gambar selalu tampil di Railway
 Route::get('/storage/{path}', function (string $path) {
     $cleanPath = ltrim(str_replace('..', '', $path), '/');
-    $fullPath = storage_path('app/public/' . $cleanPath);
 
-    abort_unless(is_file($fullPath), 404);
+    $candidates = [
+        public_path('media/' . $cleanPath),
+        storage_path('app/public/' . $cleanPath),
+    ];
 
-    return Response::file($fullPath, [
-        'Cache-Control' => 'public, max-age=31536000',
-    ]);
+    foreach ($candidates as $fullPath) {
+        if (is_file($fullPath)) {
+            return Response::file($fullPath, [
+                'Cache-Control' => 'public, max-age=31536000',
+            ]);
+        }
+    }
+
+    abort(404);
 })->where('path', '.*');
 
 require __DIR__.'/auth.php';
