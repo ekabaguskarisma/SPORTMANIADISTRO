@@ -11,9 +11,11 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
+        $middleware->trustProxies(at: '*');
+
         // Daftarkan alias middleware role di sini
         $middleware->alias([
-            'role' => \App\Http\Middleware\CheckRole::class, // Sesuaikan dengan lokasi kelas middleware kamu
+            'role' => \App\Http\Middleware\CheckRole::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
