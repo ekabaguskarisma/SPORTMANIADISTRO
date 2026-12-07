@@ -1,11 +1,9 @@
 ﻿[phases.setup]
-nixPkgs = ["php83", "php83Packages.composer", "nodejs_20"]
+nixPkgs = ["php83", "php83Packages.composer"]
 
 [phases.build]
 cmds = [
-    "composer install --no-dev --optimize-autoloader",
-    "npm ci",
-    "npm run build"
+    "composer install --no-dev --optimize-autoloader"
 ]
 
 [start]
