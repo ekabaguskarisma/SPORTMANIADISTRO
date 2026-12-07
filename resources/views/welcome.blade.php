@@ -272,6 +272,8 @@
     </script>
     @endguest
 
+    <!-- Tailwind CSS CDN Fallback + Vite Assets -->
+    <script src="https://cdn.tailwindcss.com"></script>
     @vite([
         'resources/css/app.css',
         'resources/js/app.js',
@@ -280,6 +282,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        [x-cloak] { display: none !important; }
+    </style>
 
     <script>
         window.__SM_PRODUCTS_META__ = @json($productsMeta);
