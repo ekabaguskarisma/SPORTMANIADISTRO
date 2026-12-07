@@ -23,11 +23,17 @@ class AppServiceProvider extends ServiceProvider
             'site_logo' => null,
         ];
 
-        if (Schema::hasTable('site_settings')) {
-            $identity = SiteSetting::getJson('site_identity',$defaultIdentity);
-            View::share('siteIdentity', array_merge($defaultIdentity, is_array($identity) ?$identity : []));
-        } else {
-            View::share('siteIdentity', $defaultIdentity);
+        $siteIdentity = $defaultIdentity;
+
+        try {
+            if (Schema::hasTable('site_settings')) {
+                $identity = SiteSetting::getJson('site_identity', $defaultIdentity);
+                $siteIdentity = array_merge($defaultIdentity, is_array($identity) ? $identity : []);
+            }
+        } catch (\Throwable $e) {
+            // Database unavailable (e.g. during image build / config:cache); use defaults.
         }
+
+        View::share('siteIdentity', $siteIdentity);
     }
 }
