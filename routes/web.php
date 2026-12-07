@@ -201,6 +201,7 @@ Route::get('/storage/{path}', function (string $path) {
     $cleanPath = ltrim(str_replace('..', '', $path), '/');
 
     $candidates = [
+        public_path('image/' . $cleanPath),
         public_path('media/' . $cleanPath),
         storage_path('app/public/' . $cleanPath),
     ];
