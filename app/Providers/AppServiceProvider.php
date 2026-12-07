@@ -17,10 +17,17 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        if ($this->app->environment('production')) {
+        $isRailway = !empty($_SERVER['RAILWAY_ENVIRONMENT']) || !empty(env('RAILWAY_PUBLIC_DOMAIN'));
+        $isHttpsRequest = request()->isSecure()
+            || (request()->header('x-forwarded-proto') === 'https')
+            || str_starts_with((string) config('app.url'), 'https://');
+
+        if ($this->app->environment('production') || $isRailway || $isHttpsRequest) {
             URL::forceScheme('https');
-            if (config('app.url')) {
-                URL::forceRootUrl(config('app.url'));
+
+            $appUrl = (string) config('app.url');
+            if ($appUrl !== '' && !str_contains($appUrl, 'localhost') && !str_contains($appUrl, '127.0.0.1')) {
+                URL::forceRootUrl(preg_replace('#^http://#i', 'https://', $appUrl));
             }
         }
 
