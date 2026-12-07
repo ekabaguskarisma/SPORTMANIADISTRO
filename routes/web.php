@@ -198,9 +198,14 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
 
 // Fallback penyaji file media dari storage/app/public agar gambar tetap tampil di Railway
 Route::get('/storage/{path}', function (string $path) {
-    $fullPath = storage_path('app/public/' . $path);
-    abort_unless(file_exists($fullPath), 404);
-    return Response::file($fullPath);
+    $cleanPath = ltrim(str_replace('..', '', $path), '/');
+    $fullPath = storage_path('app/public/' . $cleanPath);
+
+    abort_unless(is_file($fullPath), 404);
+
+    return Response::file($fullPath, [
+        'Cache-Control' => 'public, max-age=31536000',
+    ]);
 })->where('path', '.*');
 
 require __DIR__.'/auth.php';
