@@ -367,10 +367,11 @@ class CheckoutController extends Controller
 
             foreach ($validatedItems as $vItem) {
                 $itemPayload = [
-                    'order_id'   => $order->id,
-                    'product_id' => $vItem['product_id'],
-                    'price'      => $vItem['price'],
-                    'quantity'   => $vItem['quantity'],
+                    'order_id'     => $order->id,
+                    'product_id'   => $vItem['product_id'],
+                    'product_name' => $vItem['product_name'],
+                    'price'        => $vItem['price'],
+                    'quantity'     => $vItem['quantity'],
                 ];
 
                 if (in_array('product_variant_id', $orderItemColumns, true) && !empty($vItem['variant_id'])) {
@@ -378,9 +379,6 @@ class CheckoutController extends Controller
                 }
                 if (in_array('variant_id', $orderItemColumns, true) && !empty($vItem['variant_id'])) {
                     $itemPayload['variant_id'] = $vItem['variant_id'];
-                }
-                if (in_array('product_name', $orderItemColumns, true)) {
-                    $itemPayload['product_name'] = $vItem['product_name'];
                 }
                 if (in_array('size', $orderItemColumns, true)) {
                     $itemPayload['size'] = $vItem['size'];

@@ -1,5 +1,6 @@
 <?php
 
+use Illuminate\Support\Facades\Response;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\View;
@@ -16,7 +17,7 @@ use App\Http\Controllers\Auth\SocialiteController;
 
 // Admin Controllers
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
-use App\Http\Controllers\AdminOrderController; // Ubah ke App\Http\Controllers\Admin\OrderController as AdminOrderController jika memakai versi folder Admin
+use App\Http\Controllers\AdminOrderController;
 use App\Http\Controllers\Admin\PromoBannerController;
 use App\Http\Controllers\Admin\PosController;
 use App\Http\Controllers\Admin\HomeSectionController;
@@ -79,10 +80,6 @@ View::composer('welcome', function ($view) {
 Route::get('/', [ProductController::class, 'index'])->name('home');
 Route::get('/produk/{id}', [ProductController::class, 'show'])->name('produk.show');
 
-Route::get('/customer/cart', function () {
-    return view('customer.cart');
-})->name('customer.cart');
-
 Route::get('/lacak-pesanan', [StoreFeatureController::class, 'trackOrder'])->name('order.track');
 Route::post('/voucher/apply', [StoreFeatureController::class, 'applyVoucher'])->name('voucher.apply');
 
@@ -99,14 +96,17 @@ Route::get('/dashboard', function () {
         return redirect()->route('admin.dashboard');
     }
     return redirect('/');
-})->middleware(['auth', 'verified'])->name('dashboard');
+})->middleware(['auth'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
-    // Checkout & Pesanan Pelanggan
+    // Keranjang, Checkout & Pesanan Pelanggan
+    Route::get('/customer/cart', function () {
+        return view('customer.cart');
+    })->name('customer.cart');
     Route::get('/customer/checkout', [CheckoutController::class, 'index'])->name('customer.checkout');
     Route::post('/checkout/process', [CheckoutController::class, 'store'])->name('checkout.process');
 
@@ -177,7 +177,7 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::get('/orders/export-csv', [AdminOrderController::class, 'exportCsv'])->name('orders.export-csv');
     Route::get('/orders/{id}', [AdminOrderController::class, 'show'])->name('orders.show');
     Route::put('/orders/{id}', [AdminOrderController::class, 'update'])->name('orders.update');
-    Route::patch('/orders/{id}/verify-payment', [AdminOrderController::class, 'verifyPayment'])->name('orders.verify-payment');
+    Route::match(['patch', 'post'], '/orders/{id}/verify-payment', [AdminOrderController::class, 'verifyPayment'])->name('orders.verify-payment');
     Route::get('/rekap-bulanan', [AdminOrderController::class, 'rekapBulanan'])->name('rekap.bulanan');
 
     // Manajemen Promo Banner
@@ -195,5 +195,26 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::patch('/vouchers/{voucher}/toggle', [StoreFeatureController::class, 'toggleVoucher'])->name('vouchers.toggle');
     Route::delete('/vouchers/{voucher}', [StoreFeatureController::class, 'destroyVoucher'])->name('vouchers.destroy');
 });
+
+// Fallback penyaji file media agar gambar selalu tampil di Railway
+Route::get('/storage/{path}', function (string $path) {
+    $cleanPath = ltrim(str_replace('..', '', $path), '/');
+
+    $candidates = [
+        public_path('image/' . $cleanPath),
+        public_path('media/' . $cleanPath),
+        storage_path('app/public/' . $cleanPath),
+    ];
+
+    foreach ($candidates as $fullPath) {
+        if (is_file($fullPath)) {
+            return Response::file($fullPath, [
+                'Cache-Control' => 'public, max-age=31536000',
+            ]);
+        }
+    }
+
+    abort(404);
+})->where('path', '.*');
 
 require __DIR__.'/auth.php';

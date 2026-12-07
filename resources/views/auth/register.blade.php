@@ -55,6 +55,21 @@
                     <p class="text-xs sm:text-sm text-gray-500 mt-1 font-medium">Lengkapi data diri untuk mendaftar.</p>
                 </div>
 
+                @if (session('error'))
+                    <div class="mb-4 text-xs font-semibold text-red-600 bg-red-50 border border-red-200 p-3 rounded-xl">
+                        {{ session('error') }}
+                    </div>
+                @endif
+
+                @if (session('status'))
+                    @php
+                        $isFailedStatus = str_contains(strtolower(session('status')), 'gagal') || str_contains(strtolower(session('status')), 'tidak');
+                    @endphp
+                    <div class="mb-4 text-xs font-semibold {{ $isFailedStatus ? 'text-red-600 bg-red-50 border-red-200' : 'text-emerald-600 bg-emerald-50 border-emerald-200' }} border p-3 rounded-xl">
+                        {{ session('status') }}
+                    </div>
+                @endif
+
                 <form method="POST" action="{{ route('register') }}" class="space-y-3.5">
                     @csrf
 
@@ -78,8 +93,17 @@
 
                     <div>
                         <label class="block text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-1">Password</label>
-                        <input id="password" type="password" name="password" required autocomplete="new-password"
-                               class="w-full text-sm bg-white border border-gray-200 rounded-xl px-4 py-2.5 focus:outline-none focus:border-gray-900 transition shadow-sm">
+                        <div class="relative">
+                            <input id="password" type="password" name="password" required autocomplete="new-password"
+                                   class="w-full text-sm bg-white border border-gray-200 rounded-xl pl-4 pr-11 py-2.5 focus:outline-none focus:border-gray-900 transition shadow-sm">
+                            <button type="button" onclick="togglePassword('password', this)" aria-label="Tampilkan password"
+                                    class="absolute inset-y-0 right-0 px-3.5 flex items-center text-gray-400 hover:text-gray-700 transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                                </svg>
+                            </button>
+                        </div>
                         @error('password')
                             <p class="text-xs text-red-600 mt-1 font-semibold">{{ $message }}</p>
                         @enderror
@@ -87,8 +111,17 @@
 
                     <div>
                         <label class="block text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-1">Konfirmasi Password</label>
-                        <input id="password_confirmation" type="password" name="password_confirmation" required autocomplete="new-password"
-                               class="w-full text-sm bg-white border border-gray-200 rounded-xl px-4 py-2.5 focus:outline-none focus:border-gray-900 transition shadow-sm">
+                        <div class="relative">
+                            <input id="password_confirmation" type="password" name="password_confirmation" required autocomplete="new-password"
+                                   class="w-full text-sm bg-white border border-gray-200 rounded-xl pl-4 pr-11 py-2.5 focus:outline-none focus:border-gray-900 transition shadow-sm">
+                            <button type="button" onclick="togglePassword('password_confirmation', this)" aria-label="Tampilkan konfirmasi password"
+                                    class="absolute inset-y-0 right-0 px-3.5 flex items-center text-gray-400 hover:text-gray-700 transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                                </svg>
+                            </button>
+                        </div>
                         @error('password_confirmation')
                             <p class="text-xs text-red-600 mt-1 font-semibold">{{ $message }}</p>
                         @enderror
@@ -106,9 +139,10 @@
                 </div>
                 
                 <!-- Tombol Daftar Google -->
-                <a href="{{ route('auth.google') }}" class="mt-5 w-full bg-white border border-gray-200 hover:border-gray-300 hover:bg-gray-50 text-gray-700 font-bold text-xs py-3.5 rounded-xl transition shadow-sm flex items-center justify-center gap-3">
-                    <svg class="w-4 h-4" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
-                    Daftar dengan Google
+                <a href="{{ route('auth.google') }}" onclick="this.classList.add('opacity-60','pointer-events-none'); this.querySelector('span').textContent='Menghubungkan ke Google...';"
+                   class="mt-5 w-full bg-white border border-gray-200 hover:border-gray-300 hover:bg-gray-50 text-gray-700 font-bold text-xs py-3.5 rounded-xl transition shadow-sm flex items-center justify-center gap-3">
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+                    <span>Daftar dengan Google</span>
                 </a>
 
                 <div class="text-center pt-3 border-t border-gray-200 mt-4">
@@ -122,5 +156,15 @@
 
     </div>
 
+    <script>
+        function togglePassword(inputId, btn) {
+            const input = document.getElementById(inputId);
+            if (!input) return;
+            const isHidden = input.type === 'password';
+            input.type = isHidden ? 'text' : 'password';
+            btn.classList.toggle('text-red-600', isHidden);
+            btn.classList.toggle('text-gray-400', !isHidden);
+        }
+    </script>
 </body>
 </html>
