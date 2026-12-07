@@ -1,5 +1,6 @@
 <?php
 
+use Illuminate\Support\Facades\Response;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\View;
@@ -16,7 +17,7 @@ use App\Http\Controllers\Auth\SocialiteController;
 
 // Admin Controllers
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
-use App\Http\Controllers\AdminOrderController; // Ubah ke App\Http\Controllers\Admin\OrderController as AdminOrderController jika memakai versi folder Admin
+use App\Http\Controllers\AdminOrderController;
 use App\Http\Controllers\Admin\PromoBannerController;
 use App\Http\Controllers\Admin\PosController;
 use App\Http\Controllers\Admin\HomeSectionController;
@@ -194,5 +195,12 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::patch('/vouchers/{voucher}/toggle', [StoreFeatureController::class, 'toggleVoucher'])->name('vouchers.toggle');
     Route::delete('/vouchers/{voucher}', [StoreFeatureController::class, 'destroyVoucher'])->name('vouchers.destroy');
 });
+
+// Fallback penyaji file media dari storage/app/public agar gambar tetap tampil di Railway
+Route::get('/storage/{path}', function (string $path) {
+    $fullPath = storage_path('app/public/' . $path);
+    abort_unless(file_exists($fullPath), 404);
+    return Response::file($fullPath);
+})->where('path', '.*');
 
 require __DIR__.'/auth.php';
