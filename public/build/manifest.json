@@ -1,0 +1,107 @@
+{
+  "resources/css/app.css": {
+    "file": "assets/app-CN8KvANL.css",
+    "name": "app",
+    "names": [
+      "app.css"
+    ],
+    "src": "resources/css/app.css",
+    "isEntry": true
+  },
+  "resources/css/pages/admin-dashboard.css": {
+    "file": "assets/admin-dashboard-oKetfMC0.css",
+    "name": "admin-dashboard",
+    "names": [
+      "admin-dashboard.css"
+    ],
+    "src": "resources/css/pages/admin-dashboard.css",
+    "isEntry": true
+  },
+  "resources/css/pages/admin-orders.css": {
+    "file": "assets/admin-orders-DCSe6e2d.css",
+    "name": "admin-orders",
+    "names": [
+      "admin-orders.css"
+    ],
+    "src": "resources/css/pages/admin-orders.css",
+    "isEntry": true
+  },
+  "resources/css/pages/admin-product-form.css": {
+    "file": "assets/admin-product-form-BhST-tDE.css",
+    "name": "admin-product-form",
+    "names": [
+      "admin-product-form.css"
+    ],
+    "src": "resources/css/pages/admin-product-form.css",
+    "isEntry": true
+  },
+  "resources/css/pages/customer-cart.css": {
+    "file": "assets/customer-cart-DuPkHQtH.css",
+    "name": "customer-cart",
+    "names": [
+      "customer-cart.css"
+    ],
+    "src": "resources/css/pages/customer-cart.css",
+    "isEntry": true
+  },
+  "resources/css/pages/customer-checkout.css": {
+    "file": "assets/customer-checkout-D00-SZ5f.css",
+    "name": "customer-checkout",
+    "names": [
+      "customer-checkout.css"
+    ],
+    "src": "resources/css/pages/customer-checkout.css",
+    "isEntry": true
+  },
+  "resources/css/pages/customer-history.css": {
+    "file": "assets/customer-history-Ms6Q_DpL.css",
+    "name": "customer-history",
+    "names": [
+      "customer-history.css"
+    ],
+    "src": "resources/css/pages/customer-history.css",
+    "isEntry": true
+  },
+  "resources/css/pages/customer-orders.css": {
+    "file": "assets/customer-orders-24K70FUS.css",
+    "name": "customer-orders",
+    "names": [
+      "customer-orders.css"
+    ],
+    "src": "resources/css/pages/customer-orders.css",
+    "isEntry": true
+  },
+  "resources/css/pages/track-order.css": {
+    "file": "assets/track-order-C-clGWyP.css",
+    "name": "track-order",
+    "names": [
+      "track-order.css"
+    ],
+    "src": "resources/css/pages/track-order.css",
+    "isEntry": true
+  },
+  "resources/css/pages/welcome.css": {
+    "file": "assets/welcome-BhnLK5fC.css",
+    "name": "welcome",
+    "names": [
+      "welcome.css"
+    ],
+    "src": "resources/css/pages/welcome.css",
+    "isEntry": true
+  },
+  "resources/css/storefront.css": {
+    "file": "assets/storefront-Bq1Li-4l.css",
+    "name": "storefront",
+    "names": [
+      "storefront.css"
+    ],
+    "src": "resources/css/storefront.css",
+    "isEntry": true
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-OfNGfKqe.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true
+  }
+}
