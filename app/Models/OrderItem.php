@@ -12,6 +12,9 @@ class OrderItem extends Model
     protected $fillable = [
         'order_id',
         'product_id',
+        'product_variant_id',
+        'variant_id',
+        'product_name',
         'size',
         'color',
         'price',
@@ -61,7 +64,7 @@ class OrderItem extends Model
 
     public function getDisplayNameAttribute()
     {
-        return $this->product->name ?? 'Produk Tidak Tersedia';
+        return $this->product_name ?? ($this->product->name ?? 'Produk Tidak Tersedia');
     }
 
     public function getFormattedPriceAttribute()
