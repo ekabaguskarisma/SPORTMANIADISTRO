@@ -1,4 +1,4 @@
-﻿@php
+@php
     $products = $products ?? collect();
     $promoBanners = $promoBanners ?? collect();
     $trustedBrands = $trustedBrands ?? [];
@@ -529,64 +529,75 @@
                 </form>
             </div>
 
-            <!-- Mobile Dropdown Menu -->
-            <div x-show="mobileMenuOpen" x-cloak class="lg:hidden pb-4 border-t border-gray-100 pt-3 space-y-3">
-                <div class="grid grid-cols-3 gap-1.5 px-1">
-                    <a href="#katalog" @click="activeFilter = 'semua'; mobileMenuOpen = false" class="text-[11px] font-bold px-2.5 py-2 rounded-xl bg-gray-100/90 hover:bg-gray-200 text-gray-700 text-center truncate">Semua</a>
-                    <a href="#katalog" @click="activeFilter = 'pakaian'; mobileMenuOpen = false" class="text-[11px] font-bold px-2.5 py-2 rounded-xl bg-gray-100/90 hover:bg-gray-200 text-gray-700 text-center truncate">👕 Pakaian</a>
-                    <a href="#katalog" @click="activeFilter = 'sepatu'; mobileMenuOpen = false" class="text-[11px] font-bold px-2.5 py-2 rounded-xl bg-gray-100/90 hover:bg-gray-200 text-gray-700 text-center truncate">👟 Sepatu</a>
-                    <a href="#katalog" @click="activeFilter = 'tas'; mobileMenuOpen = false" class="text-[11px] font-bold px-2.5 py-2 rounded-xl bg-gray-100/90 hover:bg-gray-200 text-gray-700 text-center truncate">🎒 Tas</a>
-                    <a href="#katalog" @click="activeFilter = 'aksesoris'; mobileMenuOpen = false" class="text-[11px] font-bold px-2.5 py-2 rounded-xl bg-gray-100/90 hover:bg-gray-200 text-gray-700 text-center truncate">🥊 Aksesoris</a>
-                    <a href="#promo-showcase" @click="mobileMenuOpen = false" class="text-[11px] font-black px-2.5 py-2 rounded-xl bg-red-600 text-white text-center truncate">🔥 Promo</a>
+            <!-- Mobile Dropdown Menu (Compact & Aesthetic) -->
+            <div x-show="mobileMenuOpen"
+                 x-cloak
+                 x-transition:enter="transition ease-out duration-150"
+                 x-transition:enter-start="opacity-0 -translate-y-2"
+                 x-transition:enter-end="opacity-100 translate-y-0"
+                 class="lg:hidden pb-3.5 border-t border-gray-100 pt-3 space-y-2.5">
+                <!-- Kategori 1 Baris Horizontal Swipe -->
+                <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+                    <a href="#katalog" @click="activeFilter = 'semua'; mobileMenuOpen = false" class="shrink-0 text-[11px] font-bold px-3 py-1.5 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-800">Semua</a>
+                    <a href="#katalog" @click="activeFilter = 'pakaian'; mobileMenuOpen = false" class="shrink-0 text-[11px] font-bold px-3 py-1.5 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-800">👕 Pakaian</a>
+                    <a href="#katalog" @click="activeFilter = 'sepatu'; mobileMenuOpen = false" class="shrink-0 text-[11px] font-bold px-3 py-1.5 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-800">👟 Sepatu</a>
+                    <a href="#katalog" @click="activeFilter = 'tas'; mobileMenuOpen = false" class="shrink-0 text-[11px] font-bold px-3 py-1.5 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-800">🎒 Tas</a>
+                    <a href="#katalog" @click="activeFilter = 'aksesoris'; mobileMenuOpen = false" class="shrink-0 text-[11px] font-bold px-3 py-1.5 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-800">🥊 Aksesoris</a>
+                    <a href="#promo-showcase" @click="mobileMenuOpen = false" class="shrink-0 text-[11px] font-black px-3 py-1.5 rounded-full bg-red-600 text-white">🔥 Promo</a>
                 </div>
 
-                <div class="px-2 grid grid-cols-2 gap-2">
-                    <a href="{{ route('order.track') }}" class="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-gray-900 hover:bg-red-600 text-white text-xs font-black uppercase tracking-wider transition">
+                <!-- Shortcut Lacak & Lokasi -->
+                <div class="grid grid-cols-2 gap-2">
+                    <a href="{{ route('order.track') }}" class="flex items-center justify-center gap-1.5 py-2 rounded-xl bg-gray-900 hover:bg-red-600 text-white text-[11px] font-extrabold uppercase tracking-wider transition">
                         📦 Lacak Pesanan
                     </a>
-                    <a href="{{ $storeMapsUrl }}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-red-50 text-red-600 border border-red-200 text-xs font-black uppercase tracking-wider transition">
+                    <a href="{{ $storeMapsUrl }}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 py-2 rounded-xl bg-red-50 text-red-600 border border-red-200/80 text-[11px] font-extrabold uppercase tracking-wider transition">
                         📍 Lokasi Store
                     </a>
                 </div>
 
-                <div class="border-t border-gray-100 pt-4 px-2 space-y-2">
-                    @if (Route::has('login'))
-                        @auth
-                            <div class="flex items-center gap-3 mb-4 px-2">
-                                @if($userAvatarUrl)
-                                    <img src="{{ $userAvatarUrl }}" alt="{{ Auth::user()->name }}" class="w-10 h-10 rounded-full object-cover border border-gray-200 shrink-0">
-                                @else
-                                    <div class="w-10 h-10 rounded-full bg-red-100 text-red-600 flex items-center justify-center font-black text-sm shrink-0">
-                                        {{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
+                <!-- Kartu Akun Ringkas -->
+                @if (Route::has('login'))
+                    @auth
+                        <div class="bg-gray-50/90 border border-gray-200/80 rounded-2xl p-2.5 space-y-2">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-2.5 min-w-0">
+                                    @if($userAvatarUrl)
+                                        <img src="{{ $userAvatarUrl }}" alt="{{ Auth::user()->name }}" class="w-8 h-8 rounded-full object-cover border border-gray-200 shrink-0">
+                                    @else
+                                        <div class="w-8 h-8 rounded-full bg-red-600 text-white flex items-center justify-center font-black text-xs shrink-0">
+                                            {{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
+                                        </div>
+                                    @endif
+                                    <div class="min-w-0">
+                                        <p class="text-xs font-extrabold text-gray-900 truncate">{{ Auth::user()->name }}</p>
+                                        <p class="text-[10px] text-gray-500 uppercase font-semibold tracking-wider">{{ Auth::user()->role }}</p>
                                     </div>
-                                @endif
-                                <div class="flex flex-col">
-                                    <span class="text-sm font-bold text-gray-900">{{ Auth::user()->name }}</span>
-                                    <span class="text-[10px] text-gray-500 uppercase font-semibold">{{ Auth::user()->role }}</span>
                                 </div>
+
+                                @if(Auth::user()->role === 'admin')
+                                    <a href="{{ route('admin.dashboard') }}" class="shrink-0 bg-gray-900 text-white font-bold text-[10px] uppercase tracking-wider px-3 py-1.5 rounded-lg">Admin</a>
+                                @elseif(Auth::user()->role === 'owner' && Route::has('owner.dashboard'))
+                                    <a href="{{ route('owner.dashboard') }}" class="shrink-0 bg-gray-900 text-white font-bold text-[10px] uppercase tracking-wider px-3 py-1.5 rounded-lg">Owner</a>
+                                @endif
                             </div>
 
-                            @if(Auth::user()->role === 'admin')
-                                <a href="{{ route('admin.dashboard') }}" class="block w-full text-center bg-gray-900 text-white font-bold text-xs uppercase tracking-widest py-3 rounded-lg mb-2">Panel Admin</a>
-                            @elseif(Auth::user()->role === 'owner' && Route::has('owner.dashboard'))
-                                <a href="{{ route('owner.dashboard') }}" class="block w-full text-center bg-gray-900 text-white font-bold text-xs uppercase tracking-widest py-3 rounded-lg mb-2">Owner Panel</a>
-                            @endif
-
-                            <a href="{{ route('profile.edit') }}" class="block w-full text-center bg-gray-100 text-gray-700 font-bold text-xs uppercase tracking-widest py-3 rounded-lg mb-2">Profil Saya</a>
-                            <a href="{{ route('customer.orders') }}" class="block w-full text-center bg-gray-100 text-gray-700 font-bold text-xs uppercase tracking-widest py-3 rounded-lg mb-2">Pesanan Saya</a>
-
-                            <form method="POST" action="{{ route('logout') }}" @submit="localStorage.removeItem('cart_items')">
-                                @csrf
-                                <button type="submit" class="block w-full text-center bg-red-50 text-red-600 font-bold text-xs uppercase tracking-widest py-3 rounded-lg">Log Out</button>
-                            </form>
-                        @else
-                            <div class="flex gap-2">
-                                <a href="{{ route('login') }}" class="flex-1 text-center bg-gray-100 text-gray-700 font-bold text-xs uppercase tracking-widest py-3 rounded-lg">Log in</a>
-                                <a href="{{ route('register') }}" class="flex-1 text-center bg-gray-900 text-white font-bold text-xs uppercase tracking-widest py-3 rounded-lg">Daftar</a>
+                            <div class="grid grid-cols-3 gap-1.5">
+                                <a href="{{ route('profile.edit') }}" class="text-center bg-white hover:bg-gray-100 border border-gray-200/80 text-gray-700 font-bold text-[11px] py-1.5 rounded-lg transition">Profil</a>
+                                <a href="{{ route('customer.orders') }}" class="text-center bg-white hover:bg-gray-100 border border-gray-200/80 text-gray-700 font-bold text-[11px] py-1.5 rounded-lg transition">Pesanan</a>
+                                <form method="POST" action="{{ route('logout') }}" @submit="localStorage.removeItem('cart_items')">
+                                    @csrf
+                                    <button type="submit" class="w-full text-center bg-red-50 hover:bg-red-100 border border-red-200/70 text-red-600 font-bold text-[11px] py-1.5 rounded-lg transition">Keluar</button>
+                                </form>
                             </div>
-                        @endauth
-                    @endif
-                </div>
+                        </div>
+                    @else
+                        <div class="grid grid-cols-2 gap-2 pt-0.5">
+                            <a href="{{ route('login') }}" class="text-center bg-gray-100 text-gray-800 font-bold text-xs uppercase tracking-wider py-2.5 rounded-xl">Log in</a>
+                            <a href="{{ route('register') }}" class="text-center bg-gray-900 text-white font-bold text-xs uppercase tracking-wider py-2.5 rounded-xl">Daftar</a>
+                        </div>
+                    @endauth
+                @endif
             </div>
         </div>
     </nav>
@@ -596,7 +607,7 @@
     ========================================================================== -->
     <div class="relative bg-gray-900 overflow-hidden">
         <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(#ef4444 1px, transparent 1px); background-size: 24px 24px;"></div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 relative z-10 flex flex-col items-center text-center">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-28 relative z-10 flex flex-col items-center text-center">
             <span class="text-red-500 font-bold tracking-widest uppercase mb-3 text-sm">New Collection 2026</span>
             <h2 class="text-4xl md:text-6xl font-black text-white tracking-tight uppercase mb-6 leading-tight">
                 Your Journey <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-red-700">Our Gear</span>
@@ -745,11 +756,11 @@
                     <template x-if="total > 1">
                         <div>
                             <button type="button" @click="prev()" aria-label="Promo sebelumnya"
-                                    class="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-30 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/45 hover:bg-red-600 text-white border border-white/25 backdrop-blur-md flex items-center justify-center transition-all duration-300">
+                                    class="hidden sm:flex absolute left-5 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-black/45 hover:bg-red-600 text-white border border-white/25 backdrop-blur-md items-center justify-center transition-all duration-300">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
                             </button>
                             <button type="button" @click="next()" aria-label="Promo berikutnya"
-                                    class="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-30 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/45 hover:bg-red-600 text-white border border-white/25 backdrop-blur-md flex items-center justify-center transition-all duration-300">
+                                    class="hidden sm:flex absolute right-5 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-black/45 hover:bg-red-600 text-white border border-white/25 backdrop-blur-md items-center justify-center transition-all duration-300">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
                             </button>
                         </div>
@@ -796,7 +807,7 @@
 
             <div class="flex flex-wrap items-center gap-3 w-full lg:w-auto justify-between lg:justify-end">
                 <!-- Filter Kategori -->
-                <div class="flex flex-wrap gap-1.5 bg-white p-1.5 rounded-xl border border-gray-200 shadow-sm">
+                <div class="flex flex-nowrap overflow-x-auto no-scrollbar gap-1.5 bg-white p-1.5 rounded-xl border border-gray-200 shadow-sm w-full sm:w-auto">
                     <button type="button" @click="activeFilter = 'semua'" :class="activeFilter === 'semua' ? 'bg-gray-900 text-white' : 'text-gray-600 hover:bg-gray-100'" class="px-3.5 py-2 rounded-lg text-xs font-bold uppercase transition">Semua</button>
                     <button type="button" @click="activeFilter = 'pakaian'" :class="activeFilter === 'pakaian' ? 'bg-gray-900 text-white' : 'text-gray-600 hover:bg-gray-100'" class="px-3.5 py-2 rounded-lg text-xs font-bold uppercase transition">Pakaian</button>
                     <button type="button" @click="activeFilter = 'sepatu'" :class="activeFilter === 'sepatu' ? 'bg-gray-900 text-white' : 'text-gray-600 hover:bg-gray-100'" class="px-3.5 py-2 rounded-lg text-xs font-bold uppercase transition">Sepatu</button>
@@ -1155,7 +1166,7 @@
     </section>
 
     <!-- Section Full-Screen Lookbook Carousel (Dinamis dari Admin) -->
-    <section class="relative w-full h-[85vh] sm:h-[90vh] bg-gray-950 text-white overflow-hidden flex items-center justify-center"
+    <section class="relative w-full h-[480px] sm:h-[85vh] bg-gray-950 text-white overflow-hidden flex items-center justify-center"
              x-data="welcomeLookbookCarousel()"
              @mouseenter="paused = true"
              @mouseleave="paused = false">
@@ -1197,7 +1208,7 @@
                                 <a :href="slide.ctaUrl || '#katalog'"
                                    @click="if((slide.ctaUrl || '#katalog') === '#katalog') { $event.preventDefault(); scrollToCatalog(); }"
                                    class="bg-red-600 hover:bg-red-700 text-white font-bold text-xs uppercase tracking-widest px-8 py-4 rounded-xl transition-all duration-300 shadow-xl shadow-red-600/40 hover:scale-105 active:scale-95 flex items-center gap-2">
-                                    <span x-text="slide.ctaText || 'Jelajahi Koleksi'"></span>
+                                    <span x-text="(slide.ctaText || 'Jelajahi Koleksi').replace(/\?+/g, '').trim()"></span>
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
                                 </a>
                             </div>
@@ -1320,11 +1331,11 @@
     </section>
 
     <!-- DARK SECTION: STOREFRONT BANNER & BRAND STORY -->
-    <section class="bg-[#050507] text-white relative overflow-hidden pt-24 pb-32 border-t border-gray-900 z-0">
+    <section class="bg-[#050507] text-white relative overflow-hidden pt-14 pb-20 sm:pt-24 sm:pb-32 border-t border-gray-900 z-0">
         <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[700px] bg-red-900/15 blur-[150px] pointer-events-none rounded-full"></div>
 
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-24">
-            <div class="relative w-full h-[450px] sm:h-[650px] rounded-[2.5rem] sm:rounded-[3rem] overflow-hidden shadow-[0_30px_100px_rgba(220,38,38,0.15)] border border-white/10 group">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-12 sm:space-y-24">
+            <div class="relative w-full h-[330px] sm:h-[620px] rounded-[2rem] sm:rounded-[3rem] overflow-hidden shadow-[0_30px_100px_rgba(220,38,38,0.15)] border border-white/10 group">
                 <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=1600&auto=format&fit=crop" alt="Sport Mania Store" loading="lazy" class="absolute inset-0 w-full h-full object-cover filter brightness-[0.4] contrast-[1.1] group-hover:scale-105 transition-transform duration-[2s] ease-out">
                 <div class="absolute inset-0 bg-gradient-to-t from-[#050507] via-black/30 to-transparent"></div>
 
@@ -1332,7 +1343,7 @@
                     <span class="inline-block bg-black/40 border border-white/20 text-red-400 text-[10px] sm:text-xs font-black uppercase tracking-[0.4em] px-6 py-2.5 rounded-full backdrop-blur-md shadow-2xl">
                         Flagship Store & Headquarters
                     </span>
-                    <h2 class="text-5xl sm:text-7xl lg:text-8xl font-black uppercase tracking-tighter italic text-white drop-shadow-[0_10px_20px_rgba(0,0,0,0.8)] leading-none pt-2">
+                    <h2 class="text-3xl sm:text-7xl lg:text-8xl font-black uppercase tracking-tighter italic text-white drop-shadow-[0_10px_20px_rgba(0,0,0,0.8)] leading-none pt-1">
                         BUILT FOR <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-red-700 pr-6">CHAMPIONS</span>
                     </h2>
                     <p class="text-gray-200 text-xs sm:text-sm font-semibold max-w-2xl tracking-wide opacity-95">
