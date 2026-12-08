@@ -288,7 +288,7 @@
     <!-- Top Announcement Bar -->
     <div class="bg-gray-900 text-gray-300 text-[11px] py-2.5 px-4 font-medium tracking-wide border-b border-gray-800">
         <div class="max-w-7xl mx-auto flex justify-between items-center">
-            <div class="flex items-center space-x-4"><div class="overflow-hidden flex-1 min-w-0"><div class="animate-sm-marquee items-center gap-10 text-white whitespace-nowrap"><span class="inline-flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>PROMO 2026: Gratis Ongkir Seluruh Jawa min. Belanja Rp 250rb!</span><span class="inline-flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>PROMO 2026: Gratis Ongkir Seluruh Jawa min. Belanja Rp 250rb!</span></div></div></div>
+            <div class="flex items-center flex-1 min-w-0 overflow-hidden"><div class="animate-sm-marquee items-center gap-10 text-white whitespace-nowrap"><span class="inline-flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>PROMO 2026: Gratis Ongkir Seluruh Jawa min. Belanja Rp 250rb!</span><span class="inline-flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>PROMO 2026: Gratis Ongkir Seluruh Jawa min. Belanja Rp 250rb!</span></div></div>
             <div class="hidden sm:flex items-center space-x-6 text-gray-400">
                 <a href="https://wa.me/6282234548092" target="_blank" class="hover:text-white transition flex items-center gap-1.5">
                     <svg class="w-3.5 h-3.5 text-green-500" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
@@ -304,20 +304,20 @@
             <div class="flex justify-between items-center h-20">
                 
                 <!-- Kiri: Tombol Kembali + Logo & Brand Name -->
-                <div class="flex-shrink-0 flex items-center gap-2.5 sm:gap-3">
+                <div class="min-w-0 flex items-center gap-1.5 sm:gap-3">
                     <button type="button"
                             onclick="if (window.history.length > 1 && document.referrer.includes(window.location.host)) { window.history.back(); } else { window.location.href = '{{ route('home') }}#katalog'; }"
-                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gray-100 hover:bg-gray-900 text-gray-800 hover:text-white text-xs font-black transition active:scale-95"
+                            class="shrink-0 inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-xl bg-gray-100 hover:bg-gray-900 text-gray-800 hover:text-white text-xs font-black transition active:scale-95"
                             title="Kembali">
                         <span>←</span>
-                        <span>Kembali</span>
+                        <span class="hidden sm:inline">Kembali</span>
                     </button>
 
-                    <a href="{{ route('home') }}" class="flex items-center gap-2.5 hover:opacity-80 transition group">
-                        <div class="p-1 rounded-lg bg-gray-900 border border-gray-800 shadow-inner">
-                            <img src="{{ asset('image/LOGO.jpeg') }}" alt="Logo" class="h-8 w-auto object-contain rounded">
+                    <a href="{{ route('home') }}" class="min-w-0 flex items-center gap-1.5 sm:gap-2.5 hover:opacity-80 transition group">
+                        <div class="shrink-0 p-1 rounded-lg bg-gray-900 border border-gray-800 shadow-inner">
+                            <img src="{{ asset('image/LOGO.jpeg') }}" alt="Logo" class="h-7 sm:h-8 w-auto object-contain rounded">
                         </div>
-                        <span class="text-xl lg:text-2xl font-black tracking-tighter uppercase italic">
+                        <span class="text-base sm:text-xl lg:text-2xl font-black tracking-tighter uppercase italic truncate">
                             <span class="text-red-600 group-hover:text-red-500 transition">SPORT</span><span class="text-gray-900">MANIA</span>
                         </span>
                     </a>
@@ -413,7 +413,7 @@
                 </div>
 
                 <!-- Bagian Mobile: Tombol Search, Keranjang & Hamburger -->
-                <div class="flex items-center gap-1.5 sm:gap-2.5 lg:hidden">
+                <div class="shrink-0 flex items-center gap-0.5 sm:gap-2 lg:hidden">
                     <!-- Tombol Search Mobile -->
                     <button type="button"
                             @click="mobileSearchOpen = !mobileSearchOpen; mobileMenuOpen = false; if(mobileSearchOpen) $nextTick(() => $refs.mobileSearchInput.focus())"
