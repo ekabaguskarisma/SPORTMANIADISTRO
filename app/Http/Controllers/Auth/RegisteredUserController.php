@@ -9,6 +9,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\Rules;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
@@ -40,12 +41,23 @@ class RegisteredUserController extends Controller
             'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
+            'role' => 'user',
         ]);
-
-        event(new Registered($user));
 
         Auth::login($user);
 
-        return redirect(route('dashboard', absolute: false));
+        try {
+            event(new Registered($user));
+        } catch (\Throwable $e) {
+            Log::error('Gagal mengirim email verifikasi pendaftaran: ' . $e->getMessage(), [
+                'user_id' => $user->id,
+                'email' => $user->email,
+            ]);
+
+            return redirect()->route('verification.notice')
+                ->with('status', 'Akun berhasil dibuat, namun pengiriman email verifikasi terkendala server email. Silakan klik kirim ulang verifikasi atau hubungi Admin.');
+        }
+
+        return redirect()->route('verification.notice');
     }
 }

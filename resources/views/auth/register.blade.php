@@ -42,7 +42,7 @@
                 </p>
             </div>
 
-            <div class="text-[11px] text-gray-500 font-medium">
+            <div class="hidden lg:block text-[11px] text-gray-500 font-medium">
                 © 2026 Sport Mania Distro. All rights reserved.
             </div>
         </div>
