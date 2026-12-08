@@ -362,6 +362,22 @@
         </div>
     </div>
 
+    @auth
+        @if(!Auth::user()->hasVerifiedEmail())
+            <div class="bg-amber-50 border-b border-amber-200 text-amber-900 text-xs py-2.5 px-4">
+                <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+                    <p class="font-medium">
+                        ⚠️ Email <strong>{{ Auth::user()->email }}</strong> belum diverifikasi. Verifikasi sekarang agar bisa melakukan checkout pesanan.
+                    </p>
+                    <a href="{{ route('verification.notice') }}"
+                       class="shrink-0 bg-amber-600 hover:bg-amber-700 text-white font-black text-[11px] uppercase tracking-wider px-3.5 py-1.5 rounded-lg transition">
+                        Verifikasi Email →
+                    </a>
+                </div>
+            </div>
+        @endif
+    @endauth
+
     <!-- Main Navbar -->
     <nav x-data="{ mobileSearchOpen: false }" class="bg-white/95 backdrop-blur-md border-b border-gray-100 sticky top-0 z-40 transition-all duration-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
