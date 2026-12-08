@@ -89,23 +89,24 @@
 
     <!-- Top Navbar -->
     <nav class="bg-white/95 backdrop-blur-md border-b border-gray-100 sticky top-0 z-40">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex justify-between items-center">
-            <a href="{{ route('home') }}" class="flex items-center gap-3 hover:opacity-80 transition">
-                <div class="p-1 rounded-lg bg-gray-900 border border-gray-800 shadow-inner">
-                    <img src="{{ asset('image/LOGO.jpeg') }}" alt="Logo" class="h-8 w-auto object-contain rounded">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex justify-between items-center gap-3">
+            <a href="{{ route('home') }}" class="min-w-0 flex items-center gap-2 sm:gap-2.5 hover:opacity-80 transition group">
+                <div class="shrink-0 w-9 h-9 p-1 rounded-xl bg-gray-900 border border-gray-800 shadow-inner flex items-center justify-center">
+                    <img src="{{ asset('image/LOGO.jpeg') }}" alt="Logo" class="w-full h-full object-contain rounded-lg">
                 </div>
-                <span class="text-xl font-black tracking-tighter uppercase italic">
-                    <span class="text-red-600">SPORT</span><span>MANIA</span>
+                <span class="text-lg sm:text-xl font-black tracking-tighter uppercase italic truncate">
+                    <span class="text-red-600 group-hover:text-red-500 transition">SPORT</span><span class="text-gray-900">MANIA</span>
                 </span>
             </a>
-            <div class="flex items-center gap-2 sm:gap-3">
+            <div class="shrink-0 flex items-center gap-2 sm:gap-3">
                 @if(Route::has('customer.orders'))
-                    <a href="{{ route('customer.orders') }}" class="hidden sm:inline-flex text-xs font-bold uppercase tracking-wider text-gray-600 hover:text-red-600 transition px-3 py-2 rounded-lg">
+                    <a href="{{ route('customer.orders') }}" class="hidden sm:inline-flex text-xs font-bold uppercase tracking-wider text-gray-600 hover:text-red-600 transition px-3 py-2 rounded-xl">
                         Pesanan Saya
                     </a>
                 @endif
-                <a href="{{ route('customer.cart') }}" class="text-xs font-bold uppercase tracking-wider text-gray-700 hover:text-red-600 transition flex items-center gap-1.5 px-3 py-2 rounded-lg bg-gray-100">
-                    ← Kembali ke Keranjang
+                <a href="{{ route('customer.cart') }}" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-gray-100 hover:bg-gray-900 text-gray-800 hover:text-white text-xs font-black uppercase tracking-wider transition active:scale-95 whitespace-nowrap">
+                    <span>←</span>
+                    <span>Keranjang</span>
                 </a>
             </div>
         </div>

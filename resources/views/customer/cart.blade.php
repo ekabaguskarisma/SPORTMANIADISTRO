@@ -40,20 +40,19 @@
     <nav class="bg-white/95 backdrop-blur-md border-b border-gray-100 sticky top-0 z-40 transition-all duration-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-20">
-                <div class="flex-shrink-0 flex items-center gap-2.5 sm:gap-3">
-                    <button type="button"
-                            onclick="if (window.history.length > 1 && document.referrer.includes(window.location.host)) { window.history.back(); } else { window.location.href = '{{ route('home') }}#katalog'; }"
-                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gray-100 hover:bg-gray-900 text-gray-800 hover:text-white text-xs font-black transition active:scale-95"
-                            title="Kembali">
+                <div class="min-w-0 flex items-center gap-2 sm:gap-3">
+                    <a href="{{ route('home') }}#katalog"
+                       class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-gray-100 hover:bg-gray-900 text-gray-800 hover:text-white text-xs font-black transition active:scale-95 whitespace-nowrap"
+                       title="Kembali ke Katalog">
                         <span>←</span>
-                        <span>Kembali</span>
-                    </button>
+                        <span>Katalog</span>
+                    </a>
 
-                    <a href="{{ route('home') }}" class="flex items-center gap-2.5 hover:opacity-80 transition group">
-                        <div class="p-1 rounded-lg bg-gray-900 border border-gray-800 shadow-inner">
-                            <img src="{{ asset('image/LOGO.jpeg') }}" alt="Logo" class="h-8 w-auto object-contain rounded">
+                    <a href="{{ route('home') }}" class="min-w-0 flex items-center gap-2 sm:gap-2.5 hover:opacity-80 transition group">
+                        <div class="shrink-0 w-9 h-9 p-1 rounded-xl bg-gray-900 border border-gray-800 shadow-inner flex items-center justify-center">
+                            <img src="{{ asset('image/LOGO.jpeg') }}" alt="Logo" class="w-full h-full object-contain rounded-lg">
                         </div>
-                        <span class="text-xl lg:text-2xl font-black tracking-tighter uppercase italic">
+                        <span class="text-lg sm:text-xl lg:text-2xl font-black tracking-tighter uppercase italic truncate">
                             <span class="text-red-600 group-hover:text-red-500 transition">SPORT</span><span class="text-gray-900">MANIA</span>
                         </span>
                     </a>
