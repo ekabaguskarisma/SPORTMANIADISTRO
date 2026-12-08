@@ -8,10 +8,10 @@
 
     $defaultStoreData = [
         'store_address' => 'Jl. MT. Haryono No.129, Dinoyo, Kec. Lowokwaru, Kota Malang, Jawa Timur 65144',
-        'store_lat' => -7.9398,
-        'store_lng' => 112.6083,
+        'store_lat' => -7.9391215,
+        'store_lng' => 112.6085685,
         'free_shipping_radius_km' => 10,
-        'google_maps_url' => 'https://maps.google.com/?q=-7.9398,112.6083',
+        'google_maps_url' => 'https://www.google.com/maps/search/?api=1&query=Sport+Mania+Distro,+Jl.+MT.+Haryono+No.129,+Dinoyo,+Lowokwaru,+Malang+City,+East+Java+65144',
     ];
 
     $storeLocation = class_exists(\App\Models\SiteSetting::class) && \Illuminate\Support\Facades\Schema::hasTable('site_settings')

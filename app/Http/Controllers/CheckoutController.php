@@ -178,16 +178,16 @@ class CheckoutController extends Controller
                     'free_shipping_enabled' => true,
                     'min_order_free_shipping_enabled' => true,
                     'min_order_free_shipping_amount' => 250000,
-                    'store_lat' => -7.9398,
-                    'store_lng' => 112.6083,
+                    'store_lat' => -7.9391215,
+                    'store_lng' => 112.6085685,
                     'free_shipping_radius_km' => 10,
                 ])
                 : [
                     'free_shipping_enabled' => true,
                     'min_order_free_shipping_enabled' => true,
                     'min_order_free_shipping_amount' => 250000,
-                    'store_lat' => -7.9398,
-                    'store_lng' => 112.6083,
+                    'store_lat' => -7.9391215,
+                    'store_lng' => 112.6085685,
                     'free_shipping_radius_km' => 10,
                 ];
 
@@ -196,8 +196,8 @@ class CheckoutController extends Controller
             $minOrderFreeShippingAmount = (float) ($storeLoc['min_order_free_shipping_amount'] ?? 250000);
 
             if ($freeShippingEnabled && $request->shipping_method !== 'pickup' && $request->filled('shipping_lat') && $request->filled('shipping_lng')) {
-                $lat1 = deg2rad((float) ($storeLoc['store_lat'] ?? -7.9398));
-                $lon1 = deg2rad((float) ($storeLoc['store_lng'] ?? 112.6083));
+                $lat1 = deg2rad((float) ($storeLoc['store_lat'] ?? -7.9391215));
+                $lon1 = deg2rad((float) ($storeLoc['store_lng'] ?? 112.6085685));
                 $lat2 = deg2rad((float) $request->shipping_lat);
                 $lon2 = deg2rad((float) $request->shipping_lng);
 

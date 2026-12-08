@@ -27,10 +27,10 @@
         'min_order_free_shipping_enabled' => true,
         'min_order_free_shipping_amount' => 250000,
         'store_address' => 'Jl. MT. Haryono No.129, Dinoyo, Kec. Lowokwaru, Kota Malang, Jawa Timur 65144',
-        'store_lat' => -7.9398,
-        'store_lng' => 112.6083,
+        'store_lat' => -7.9391215,
+        'store_lng' => 112.6085685,
         'free_shipping_radius_km' => 10,
-        'google_maps_url' => 'https://maps.google.com/?q=-7.9398,112.6083',
+        'google_maps_url' => 'https://www.google.com/maps/search/?api=1&query=Sport+Mania+Distro,+Jl.+MT.+Haryono+No.129,+Dinoyo,+Lowokwaru,+Malang+City,+East+Java+65144',
     ];
 @endphp
 <body class="bg-slate-50 text-slate-900 antialiased"
@@ -44,8 +44,8 @@
               min_order_free_shipping_enabled: @js((bool) ($rawStoreLocation['min_order_free_shipping_enabled'] ?? true)),
               min_order_free_shipping_amount: @js((float) ($rawStoreLocation['min_order_free_shipping_amount'] ?? 250000)),
               store_address: @js($rawStoreLocation['store_address'] ?? 'Jl. MT. Haryono No.129, Dinoyo, Kec. Lowokwaru, Kota Malang, Jawa Timur 65144'),
-              store_lat: @js((float) ($rawStoreLocation['store_lat'] ?? -7.9398)),
-              store_lng: @js((float) ($rawStoreLocation['store_lng'] ?? 112.6083)),
+              store_lat: @js((float) ($rawStoreLocation['store_lat'] ?? -7.9391215)),
+              store_lng: @js((float) ($rawStoreLocation['store_lng'] ?? 112.6085685)),
               free_shipping_radius_km: @js((float) ($rawStoreLocation['free_shipping_radius_km'] ?? 10)),
               google_maps_url: @js($rawStoreLocation['google_maps_url'] ?? '')
           },
@@ -55,8 +55,8 @@
                   const container = document.getElementById('admin-store-map');
                   if (!container) return;
 
-                  const lat = Number(this.location.store_lat) || -7.9398;
-                  const lng = Number(this.location.store_lng) || 112.6083;
+                  const lat = Number(this.location.store_lat) || -7.9391215;
+                  const lng = Number(this.location.store_lng) || 112.6085685;
                   const radiusMeters = this.location.free_shipping_enabled
                       ? (Number(this.location.free_shipping_radius_km) || 10) * 1000
                       : 0;
@@ -97,13 +97,13 @@
               const fixedLng = Number(Number(lng).toFixed(7));
               this.location.store_lat = fixedLat;
               this.location.store_lng = fixedLng;
-              this.location.google_maps_url = `https://maps.google.com/?q=${fixedLat},${fixedLng}`;
+              this.location.google_maps_url = `https://www.google.com/maps/search/?api=1&query=Sport+Mania+Distro,+Jl.+MT.+Haryono+No.129,+Dinoyo,+Lowokwaru,+Malang+City,+East+Java+65144`;
               this.syncMapShape(recenter);
           },
           syncMapShape(recenter = false) {
               if (!this.mapInstance || !this.mapMarker || !this.mapCircle) return;
-              const lat = Number(this.location.store_lat) || -7.9398;
-              const lng = Number(this.location.store_lng) || 112.6083;
+              const lat = Number(this.location.store_lat) || -7.9391215;
+              const lng = Number(this.location.store_lng) || 112.6085685;
               const radiusMeters = this.location.free_shipping_enabled
                   ? Math.max(0, Number(this.location.free_shipping_radius_km) || 0) * 1000
                   : 0;
@@ -797,7 +797,7 @@
                         <label class="block text-[11px] font-bold text-slate-600 mb-1">Link Google Maps Store (Opsional)</label>
                         <input type="url" name="location[google_maps_url]"
                                x-model="location.google_maps_url"
-                               placeholder="https://maps.google.com/?q=-7.9398,112.6083"
+                               placeholder="https://www.google.com/maps/search/?api=1&query=Sport+Mania+Distro,+Jl.+MT.+Haryono+No.129,+Dinoyo,+Lowokwaru,+Malang+City,+East+Java+65144"
                                class="w-full text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5">
                     </div>
                 </div>

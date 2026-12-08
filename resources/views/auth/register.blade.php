@@ -11,7 +11,7 @@
 <body class="h-full bg-gray-950 text-gray-900 antialiased selection:bg-red-500 selection:text-white flex items-center justify-center p-0 sm:p-6 lg:p-8">
 
     <!-- Container Utama (Background Gradasi Gelap Penuh) -->
-    <div class="w-full h-full sm:h-auto sm:max-w-5xl sm:rounded-3xl bg-gradient-to-br from-gray-900 via-gray-950 to-black shadow-2xl overflow-hidden relative flex flex-col lg:flex-row border border-gray-800/85">
+    <div class="w-full my-auto sm:max-w-5xl sm:rounded-3xl bg-gradient-to-br from-gray-900 via-gray-950 to-black shadow-2xl overflow-hidden relative flex flex-col lg:flex-row border border-gray-800/85">
         
         <!-- Aksen Cahaya Latar Belakang -->
         <div class="absolute -top-32 -left-32 w-96 h-96 bg-red-600/15 rounded-full blur-3xl pointer-events-none"></div>

@@ -30,16 +30,16 @@
             'free_shipping_enabled' => true,
             'min_order_free_shipping_enabled' => true,
             'min_order_free_shipping_amount' => 250000,
-            'store_lat' => -7.9398,
-            'store_lng' => 112.6083,
+            'store_lat' => -7.9391215,
+            'store_lng' => 112.6085685,
             'free_shipping_radius_km' => 10,
         ])
         : [
             'free_shipping_enabled' => true,
             'min_order_free_shipping_enabled' => true,
             'min_order_free_shipping_amount' => 250000,
-            'store_lat' => -7.9398,
-            'store_lng' => 112.6083,
+            'store_lat' => -7.9391215,
+            'store_lng' => 112.6085685,
             'free_shipping_radius_km' => 10,
         ];
 
