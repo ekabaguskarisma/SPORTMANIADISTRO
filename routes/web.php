@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 
 use Illuminate\Support\Facades\Response;
 use Illuminate\Support\Facades\Route;
@@ -107,8 +107,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/customer/cart', function () {
         return view('customer.cart');
     })->name('customer.cart');
-    Route::get('/customer/checkout', [CheckoutController::class, 'index'])->name('customer.checkout');
-    Route::post('/checkout/process', [CheckoutController::class, 'store'])->name('checkout.process');
+    Route::get('/customer/checkout', [CheckoutController::class, 'index'])->middleware('verified')->name('customer.checkout');
+    Route::post('/checkout/process', [CheckoutController::class, 'store'])->middleware('verified')->name('checkout.process');
 
     Route::get('/customer/orders', [CustomerOrderController::class, 'index'])->name('customer.orders');
     Route::post('/customer/orders/{id}/cancel', [CustomerOrderController::class, 'cancel'])->name('customer.orders.cancel');
