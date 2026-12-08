@@ -1,4 +1,4 @@
-@php
+﻿@php
     $products = $products ?? collect();
     $promoBanners = $promoBanners ?? collect();
     $trustedBrands = $trustedBrands ?? [];
@@ -530,14 +530,14 @@
             </div>
 
             <!-- Mobile Dropdown Menu -->
-            <div x-show="mobileMenuOpen" x-cloak class="lg:hidden pb-5 border-t border-gray-100 pt-4 space-y-4">
-                <div class="flex flex-wrap gap-2 px-2">
-                    <a href="#katalog" @click="activeFilter = 'semua'; mobileMenuOpen = false" class="text-[11px] font-bold px-3 py-2 rounded-lg bg-gray-100 text-gray-700">Semua</a>
-                    <a href="#katalog" @click="activeFilter = 'pakaian'; mobileMenuOpen = false" class="text-[11px] font-bold px-3 py-2 rounded-lg bg-gray-100 text-gray-700">👕 Pakaian</a>
-                    <a href="#katalog" @click="activeFilter = 'sepatu'; mobileMenuOpen = false" class="text-[11px] font-bold px-3 py-2 rounded-lg bg-gray-100 text-gray-700">👟 Sepatu</a>
-                    <a href="#katalog" @click="activeFilter = 'tas'; mobileMenuOpen = false" class="text-[11px] font-bold px-3 py-2 rounded-lg bg-gray-100 text-gray-700">🎒 Tas</a>
-                    <a href="#katalog" @click="activeFilter = 'aksesoris'; mobileMenuOpen = false" class="text-[11px] font-bold px-3 py-2 rounded-lg bg-gray-100 text-gray-700">🥊 Aksesoris</a>
-                    <a href="#promo-showcase" @click="mobileMenuOpen = false" class="text-[11px] font-black px-3 py-2 rounded-lg bg-red-600 text-white">🔥 Promo</a>
+            <div x-show="mobileMenuOpen" x-cloak class="lg:hidden pb-4 border-t border-gray-100 pt-3 space-y-3">
+                <div class="grid grid-cols-3 gap-1.5 px-1">
+                    <a href="#katalog" @click="activeFilter = 'semua'; mobileMenuOpen = false" class="text-[11px] font-bold px-2.5 py-2 rounded-xl bg-gray-100/90 hover:bg-gray-200 text-gray-700 text-center truncate">Semua</a>
+                    <a href="#katalog" @click="activeFilter = 'pakaian'; mobileMenuOpen = false" class="text-[11px] font-bold px-2.5 py-2 rounded-xl bg-gray-100/90 hover:bg-gray-200 text-gray-700 text-center truncate">👕 Pakaian</a>
+                    <a href="#katalog" @click="activeFilter = 'sepatu'; mobileMenuOpen = false" class="text-[11px] font-bold px-2.5 py-2 rounded-xl bg-gray-100/90 hover:bg-gray-200 text-gray-700 text-center truncate">👟 Sepatu</a>
+                    <a href="#katalog" @click="activeFilter = 'tas'; mobileMenuOpen = false" class="text-[11px] font-bold px-2.5 py-2 rounded-xl bg-gray-100/90 hover:bg-gray-200 text-gray-700 text-center truncate">🎒 Tas</a>
+                    <a href="#katalog" @click="activeFilter = 'aksesoris'; mobileMenuOpen = false" class="text-[11px] font-bold px-2.5 py-2 rounded-xl bg-gray-100/90 hover:bg-gray-200 text-gray-700 text-center truncate">🥊 Aksesoris</a>
+                    <a href="#promo-showcase" @click="mobileMenuOpen = false" class="text-[11px] font-black px-2.5 py-2 rounded-xl bg-red-600 text-white text-center truncate">🔥 Promo</a>
                 </div>
 
                 <div class="px-2 grid grid-cols-2 gap-2">
@@ -670,7 +670,7 @@
                 </template>
 
                 <!-- SLIDE UTAMA TENGAH -->
-                <div class="w-full max-w-6xl xl:w-[74%] shrink-0 h-[340px] sm:h-[400px] lg:h-[440px] rounded-3xl overflow-hidden relative bg-gray-950 shadow-[0_22px_50px_-15px_rgba(15,23,42,0.35)] border border-gray-200/80 group">
+                <div class="w-full max-w-6xl xl:w-[74%] shrink-0 aspect-[16/9] sm:aspect-auto sm:h-[400px] lg:h-[440px] rounded-3xl overflow-hidden relative bg-gray-950 shadow-[0_22px_50px_-15px_rgba(15,23,42,0.35)] border border-gray-200/80 group">
 
                     <template x-for="(slide, idx) in slides" :key="slide.id + '-' + idx">
                         <div x-show="current === idx"
@@ -1227,7 +1227,7 @@
     </section>
 
     <!-- Section Editorial Category Grid & Interactive Showcase (Dinamis dari Admin) -->
-    <section class="py-24 bg-white text-gray-900 overflow-hidden relative border-t border-gray-100"
+    <section class="py-12 sm:py-24 bg-white text-gray-900 overflow-hidden relative border-t border-gray-100"
              x-data="welcomeEditorialCategories()">
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
@@ -1244,7 +1244,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
                 <template x-for="cat in categories" :key="'cat-card-' + cat.id">
                     <div @click="activeCategory = cat.id"
-                         class="group relative h-[380px] sm:h-[420px] rounded-3xl overflow-hidden cursor-pointer shadow-md hover:shadow-2xl transition-all duration-500 border-2"
+                         class="group relative h-[210px] sm:h-[380px] lg:h-[420px] rounded-2xl sm:rounded-3xl overflow-hidden cursor-pointer shadow-md hover:shadow-2xl transition-all duration-500 border-2"
                          :class="activeCategory === cat.id ? 'border-red-600 ring-4 ring-red-600/20 scale-[1.02]' : 'border-transparent'">
 
                         <img :src="cat.image" :alt="cat.name" loading="lazy" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
@@ -1389,7 +1389,7 @@
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 max-w-6xl mx-auto">
-                <div class="lg:col-span-5 bg-white border border-gray-100 p-8 sm:p-10 rounded-[2.5rem] shadow-[0_20px_40px_-15px_rgba(0,0,0,0.05)] hover:shadow-[0_30px_60px_-15px_rgba(220,38,38,0.1)] hover:border-red-100 transition-all duration-500 flex flex-col justify-between group">
+                <div class="lg:col-span-5 bg-white border border-gray-100 p-5 sm:p-10 rounded-3xl sm:rounded-[2.5rem] shadow-[0_20px_40px_-15px_rgba(0,0,0,0.05)] hover:shadow-[0_30px_60px_-15px_rgba(220,38,38,0.1)] hover:border-red-100 transition-all duration-500 flex flex-col justify-between group">
                     <div class="mb-8">
                         <h4 class="text-xs font-black uppercase tracking-[0.2em] text-gray-900 flex items-center justify-between">
                             Top Brands
@@ -1425,7 +1425,7 @@
                     </div>
                 </div>
 
-                <div class="lg:col-span-7 bg-white border border-gray-100 p-8 sm:p-10 rounded-[2.5rem] shadow-[0_20px_40px_-15px_rgba(0,0,0,0.05)] hover:shadow-[0_30px_60px_-15px_rgba(220,38,38,0.1)] hover:border-red-100 transition-all duration-500 group relative overflow-hidden">
+                <div class="lg:col-span-7 bg-white border border-gray-100 p-5 sm:p-10 rounded-3xl sm:rounded-[2.5rem] shadow-[0_20px_40px_-15px_rgba(0,0,0,0.05)] hover:shadow-[0_30px_60px_-15px_rgba(220,38,38,0.1)] hover:border-red-100 transition-all duration-500 group relative overflow-hidden">
                     <div class="mb-8">
                         <h4 class="text-xs font-black uppercase tracking-[0.2em] text-gray-900 flex items-center justify-between">
                             Trending Keywords
@@ -1434,27 +1434,27 @@
                     </div>
 
                     <div class="flex flex-wrap gap-3 sm:gap-4 relative z-10">
-                        <button type="button" @click="activeFilter = 'semua'; searchQuery = 'Jersey'; scrollToCatalog()" class="bg-gray-50 hover:bg-red-600 text-gray-700 hover:text-white border border-gray-200 hover:border-red-600 px-6 py-3.5 rounded-2xl text-sm font-bold transition-all duration-300">
+                        <button type="button" @click="activeFilter = 'semua'; searchQuery = 'Jersey'; scrollToCatalog()" class="bg-gray-50 hover:bg-red-600 text-gray-700 hover:text-white border border-gray-200 hover:border-red-600 px-3.5 py-2 sm:px-6 sm:py-3.5 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-bold transition-all duration-300">
                             #JerseyDryFit
                         </button>
-                        <button type="button" @click="activeFilter = 'semua'; searchQuery = 'Sepatu'; scrollToCatalog()" class="bg-gray-50 hover:bg-red-600 text-gray-700 hover:text-white border border-gray-200 hover:border-red-600 px-6 py-3.5 rounded-2xl text-sm font-bold transition-all duration-300">
+                        <button type="button" @click="activeFilter = 'semua'; searchQuery = 'Sepatu'; scrollToCatalog()" class="bg-gray-50 hover:bg-red-600 text-gray-700 hover:text-white border border-gray-200 hover:border-red-600 px-3.5 py-2 sm:px-6 sm:py-3.5 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-bold transition-all duration-300">
                             #SepatuLariPro
                         </button>
-                        <button type="button" @click="activeFilter = 'semua'; searchQuery = 'Hoodie'; scrollToCatalog()" class="bg-gray-50 hover:bg-red-600 text-gray-700 hover:text-white border border-gray-200 hover:border-red-600 px-6 py-3.5 rounded-2xl text-sm font-bold transition-all duration-300">
+                        <button type="button" @click="activeFilter = 'semua'; searchQuery = 'Hoodie'; scrollToCatalog()" class="bg-gray-50 hover:bg-red-600 text-gray-700 hover:text-white border border-gray-200 hover:border-red-600 px-3.5 py-2 sm:px-6 sm:py-3.5 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-bold transition-all duration-300">
                             #OversizedHoodie
                         </button>
-                        <button type="button" @click="activeFilter = 'semua'; searchQuery = 'Tas'; scrollToCatalog()" class="bg-gray-50 hover:bg-red-600 text-gray-700 hover:text-white border border-gray-200 hover:border-red-600 px-6 py-3.5 rounded-2xl text-sm font-bold transition-all duration-300">
+                        <button type="button" @click="activeFilter = 'semua'; searchQuery = 'Tas'; scrollToCatalog()" class="bg-gray-50 hover:bg-red-600 text-gray-700 hover:text-white border border-gray-200 hover:border-red-600 px-3.5 py-2 sm:px-6 sm:py-3.5 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-bold transition-all duration-300">
                             #SportDuffelBag
                         </button>
-                        <button type="button" @click="activeFilter = 'semua'; searchQuery = 'Sarung Tangan'; scrollToCatalog()" class="bg-gray-50 hover:bg-red-600 text-gray-700 hover:text-white border border-gray-200 hover:border-red-600 px-6 py-3.5 rounded-2xl text-sm font-bold transition-all duration-300">
+                        <button type="button" @click="activeFilter = 'semua'; searchQuery = 'Sarung Tangan'; scrollToCatalog()" class="bg-gray-50 hover:bg-red-600 text-gray-700 hover:text-white border border-gray-200 hover:border-red-600 px-3.5 py-2 sm:px-6 sm:py-3.5 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-bold transition-all duration-300">
                             #SarungTanganGym
                         </button>
-                        <button type="button" @click="activeFilter = 'semua'; searchQuery = 'Legging'; scrollToCatalog()" class="bg-gray-50 hover:bg-red-600 text-gray-700 hover:text-white border border-gray-200 hover:border-red-600 px-6 py-3.5 rounded-2xl text-sm font-bold transition-all duration-300">
+                        <button type="button" @click="activeFilter = 'semua'; searchQuery = 'Legging'; scrollToCatalog()" class="bg-gray-50 hover:bg-red-600 text-gray-700 hover:text-white border border-gray-200 hover:border-red-600 px-3.5 py-2 sm:px-6 sm:py-3.5 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-bold transition-all duration-300">
                             #HighWaistLegging
                         </button>
                     </div>
 
-                    <div class="absolute -bottom-4 -right-2 text-[7rem] font-black text-gray-50 pointer-events-none italic tracking-tighter">
+                    <div class="absolute -bottom-4 -right-2 text-[4rem] sm:text-[7rem] font-black text-gray-50 pointer-events-none italic tracking-tighter">
                         TRENDS
                     </div>
                 </div>
@@ -1467,11 +1467,10 @@
             data-free-radius="{{ $freeShippingRadiusKm }}"
             data-store-address="{{ $storeAddress }}"
             data-store-maps="{{ $storeMapsUrl }}"
-            class="bg-[#09090b] text-white pt-24 pb-12 rounded-t-[3rem] -mt-12 relative z-30 shadow-[0_-20px_50px_rgba(0,0,0,0.2)]">
+            class="bg-[#09090b] text-white pt-14 sm:pt-24 pb-10 sm:pb-12 rounded-t-3xl sm:rounded-t-[3rem] -mt-8 sm:-mt-12 relative z-30 shadow-[0_-20px_50px_rgba(0,0,0,0.2)]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 pb-16 border-b border-gray-800/60">
-                <!-- KOLOM 1 -->
-                <div class="space-y-6">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-8 sm:gap-12 pb-10 sm:pb-16 border-b border-gray-800/60">
+                <!-- KOLOM 1 --><div class="col-span-2 lg:col-span-1 space-y-4 sm:space-y-6">
                     <div class="flex items-center gap-3">
                         <div class="p-2 rounded-xl bg-white/5 border border-white/10">
                             <img src="{{ asset('image/LOGO.jpeg') }}" alt="Logo" class="h-7 w-auto object-contain rounded">
@@ -1542,8 +1541,7 @@
                     </ul>
                 </div>
 
-                <!-- KOLOM 4 -->
-                <div class="space-y-6">
+                <!-- KOLOM 4 --><div class="col-span-2 lg:col-span-1 space-y-5 sm:space-y-6">
                     <div>
                         <h4 class="font-black text-xs uppercase tracking-[0.2em] text-white mb-2">Berlangganan Newsletter</h4>
                         <p class="text-xs text-gray-400 mb-4">Dapatkan info promo spesial dan peluncuran produk terbaru.</p>
@@ -1558,7 +1556,7 @@
                     </div>
                     <div class="space-y-3 pt-2">
                         <h4 class="font-black text-xs uppercase tracking-[0.2em] text-white">Download App Kami</h4>
-                        <div class="flex flex-col gap-2.5">
+                        <div class="grid grid-cols-2 lg:grid-cols-1 gap-2.5">
                             <button type="button" @click="openInfo('app')" class="w-full text-left bg-white/5 border border-white/10 rounded-xl p-2.5 flex items-center gap-3 cursor-pointer hover:bg-white/10 transition">
                                 <span class="text-xl">🤖</span>
                                 <div>
