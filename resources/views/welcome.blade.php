@@ -331,11 +331,17 @@
     <!-- Top Announcement Bar -->
     <div class="bg-gray-900 text-gray-300 text-[11px] py-2.5 px-4 font-medium tracking-wide border-b border-gray-800">
         <div class="max-w-7xl mx-auto flex justify-between items-center gap-4">
-            <div class="flex items-center space-x-4 min-w-0">
-                <span class="inline-flex items-center gap-2 text-white truncate">
-                    <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse shrink-0"></span>
-                    <span>PROMO 2026: Gratis Ongkir Malang Kota (Radius {{ $freeShippingRadiusKm }} km dari Store)</span>
-                </span>
+            <div class="flex-1 min-w-0 overflow-hidden">
+                <div class="animate-sm-marquee items-center gap-10 text-white whitespace-nowrap">
+                    <span class="inline-flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse shrink-0"></span>
+                        <span>PROMO 2026: Gratis Ongkir Malang Kota (Radius {{ $freeShippingRadiusKm }} km dari Store) & Seluruh Jawa min. Belanja Rp 250rb!</span>
+                    </span>
+                    <span class="inline-flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse shrink-0"></span>
+                        <span>PROMO 2026: Gratis Ongkir Malang Kota (Radius {{ $freeShippingRadiusKm }} km dari Store) & Seluruh Jawa min. Belanja Rp 250rb!</span>
+                    </span>
+                </div>
             </div>
             <div class="hidden sm:flex items-center space-x-6 text-gray-400 shrink-0">
                 <a href="{{ $storeMapsUrl }}" target="_blank" rel="noopener noreferrer" class="hover:text-white transition flex items-center gap-1">
