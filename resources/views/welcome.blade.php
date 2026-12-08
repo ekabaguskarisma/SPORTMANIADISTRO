@@ -287,7 +287,6 @@
         html, body { font-family: 'Inter', sans-serif; overflow-x: hidden; max-width: 100%; }
         @keyframes sm-marquee { 0% { transform: translateX(0%); } 100% { transform: translateX(-50%); } }
         .animate-sm-marquee { display: inline-flex; width: max-content; animation: sm-marquee 22s linear infinite; }
-        .animate-sm-marquee:hover { animation-play-state: paused; }
         [x-cloak] { display: none !important; }
     </style>
 
@@ -340,11 +339,11 @@
             </div>
             <div class="hidden sm:flex items-center space-x-6 text-gray-400 shrink-0">
                 <a href="{{ $storeMapsUrl }}" target="_blank" rel="noopener noreferrer" class="hover:text-white transition flex items-center gap-1">
-                    ðŸ“ Lokasi Store
+                    📍 Lokasi Store
                 </a>
                 <span class="text-gray-700">|</span>
                 <a href="{{ route('order.track') }}" class="hover:text-white transition flex items-center gap-1.5 text-red-400 font-bold">
-                    ðŸ“¦ Lacak Pesanan
+                    📦 Lacak Pesanan
                 </a>
                 <span class="text-gray-700">|</span>
                 <a href="https://wa.me/6282234548092" target="_blank" rel="noopener noreferrer" class="hover:text-white transition flex items-center gap-1.5">
@@ -396,16 +395,16 @@
                              x-transition:enter-start="opacity-0 translate-y-1 scale-95"
                              x-transition:enter-end="opacity-100 translate-y-0 scale-100"
                              class="absolute left-0 mt-1 w-52 bg-white rounded-xl shadow-xl py-2 z-50 border border-gray-100 divide-y divide-gray-50">
-                            <a href="#katalog" @click="activeFilter = 'pakaian'; openKategori = false" class="flex items-center px-4 py-2 text-xs font-bold text-gray-700 hover:bg-red-50 hover:text-red-600">ðŸ‘• Pakaian Olahraga</a>
-                            <a href="#katalog" @click="activeFilter = 'sepatu'; openKategori = false" class="flex items-center px-4 py-2 text-xs font-bold text-gray-700 hover:bg-red-50 hover:text-red-600">ðŸ‘Ÿ Sepatu Olahraga</a>
-                            <a href="#katalog" @click="activeFilter = 'tas'; openKategori = false" class="flex items-center px-4 py-2 text-xs font-bold text-gray-700 hover:bg-red-50 hover:text-red-600">ðŸŽ’ Tas & Ransel</a>
-                            <a href="#katalog" @click="activeFilter = 'aksesoris'; openKategori = false" class="flex items-center px-4 py-2 text-xs font-bold text-gray-700 hover:bg-red-50 hover:text-red-600">ðŸ¥Š Aksesoris</a>
+                            <a href="#katalog" @click="activeFilter = 'pakaian'; openKategori = false" class="flex items-center px-4 py-2 text-xs font-bold text-gray-700 hover:bg-red-50 hover:text-red-600">👕 Pakaian Olahraga</a>
+                            <a href="#katalog" @click="activeFilter = 'sepatu'; openKategori = false" class="flex items-center px-4 py-2 text-xs font-bold text-gray-700 hover:bg-red-50 hover:text-red-600">👟 Sepatu Olahraga</a>
+                            <a href="#katalog" @click="activeFilter = 'tas'; openKategori = false" class="flex items-center px-4 py-2 text-xs font-bold text-gray-700 hover:bg-red-50 hover:text-red-600">🎒 Tas & Ransel</a>
+                            <a href="#katalog" @click="activeFilter = 'aksesoris'; openKategori = false" class="flex items-center px-4 py-2 text-xs font-bold text-gray-700 hover:bg-red-50 hover:text-red-600">🥊 Aksesoris</a>
                         </div>
                     </div>
 
                     <!-- Tombol Promo Khusus di Navbar -->
                     <a href="#promo-showcase" class="text-red-600 hover:text-red-700 font-black text-xs uppercase tracking-wider transition flex items-center gap-1.5 px-3 py-1.5 bg-red-50 rounded-full border border-red-200 animate-pulse">
-                        ðŸ”¥ PROMO SPESIAL
+                        🔥 PROMO SPESIAL
                     </a>
                 </div>
 
@@ -418,7 +417,7 @@
                                aria-label="Cari produk olahraga"
                                class="w-full bg-gray-100 text-xs text-gray-900 rounded-full pl-3.5 pr-8 py-2 focus:outline-none focus:ring-2 focus:ring-red-600 border border-transparent transition placeholder-gray-400 font-medium"
                                placeholder="Cari produk olahraga...">
-                        <button type="button" @click="searchQuery = ''" x-show="searchQuery.length > 0" x-cloak class="absolute right-7 top-2 text-gray-400 hover:text-red-600 text-xs font-bold" title="Hapus pencarian" aria-label="Hapus pencarian">âœ•</button>
+                        <button type="button" @click="searchQuery = ''" x-show="searchQuery.length > 0" x-cloak class="absolute right-7 top-2 text-gray-400 hover:text-red-600 text-xs font-bold" title="Hapus pencarian" aria-label="Hapus pencarian">✕</button>
                         <button type="button" @click="scrollToCatalog()" class="absolute right-2.5 top-2 text-gray-400 hover:text-red-600" aria-label="Cari">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
                         </button>
@@ -522,7 +521,7 @@
                                 x-cloak
                                 @click="searchQuery = ''; $refs.mobileSearchInput.focus()"
                                 aria-label="Hapus pencarian"
-                                class="absolute right-2.5 top-2.5 text-gray-400 hover:text-gray-700 text-xs font-bold">âœ•</button>
+                                class="absolute right-2.5 top-2.5 text-gray-400 hover:text-gray-700 text-xs font-bold">✕</button>
                     </div>
                     <button type="submit"
                             class="bg-red-600 hover:bg-red-700 text-white px-4 py-2.5 rounded-xl font-black text-xs uppercase tracking-wider shrink-0 flex items-center gap-1.5 shadow-sm active:scale-95 transition">
@@ -532,75 +531,64 @@
                 </form>
             </div>
 
-            <!-- Mobile Dropdown Menu (Compact & Aesthetic) -->
-            <div x-show="mobileMenuOpen"
-                 x-cloak
-                 x-transition:enter="transition ease-out duration-150"
-                 x-transition:enter-start="opacity-0 -translate-y-2"
-                 x-transition:enter-end="opacity-100 translate-y-0"
-                 class="lg:hidden pb-3.5 border-t border-gray-100 pt-3 space-y-2.5">
-                <!-- Kategori 1 Baris Horizontal Swipe -->
-                <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-                    <a href="#katalog" @click="activeFilter = 'semua'; mobileMenuOpen = false" class="shrink-0 text-[11px] font-bold px-3 py-1.5 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-800">Semua</a>
-                    <a href="#katalog" @click="activeFilter = 'pakaian'; mobileMenuOpen = false" class="shrink-0 text-[11px] font-bold px-3 py-1.5 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-800">ðŸ‘• Pakaian</a>
-                    <a href="#katalog" @click="activeFilter = 'sepatu'; mobileMenuOpen = false" class="shrink-0 text-[11px] font-bold px-3 py-1.5 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-800">ðŸ‘Ÿ Sepatu</a>
-                    <a href="#katalog" @click="activeFilter = 'tas'; mobileMenuOpen = false" class="shrink-0 text-[11px] font-bold px-3 py-1.5 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-800">ðŸŽ’ Tas</a>
-                    <a href="#katalog" @click="activeFilter = 'aksesoris'; mobileMenuOpen = false" class="shrink-0 text-[11px] font-bold px-3 py-1.5 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-800">ðŸ¥Š Aksesoris</a>
-                    <a href="#promo-showcase" @click="mobileMenuOpen = false" class="shrink-0 text-[11px] font-black px-3 py-1.5 rounded-full bg-red-600 text-white">ðŸ”¥ Promo</a>
+            <!-- Mobile Dropdown Menu -->
+            <div x-show="mobileMenuOpen" x-cloak class="lg:hidden pb-4 border-t border-gray-100 pt-3 space-y-3">
+                <div class="grid grid-cols-3 gap-1.5 px-1">
+                    <a href="#katalog" @click="activeFilter = 'semua'; mobileMenuOpen = false" class="text-[11px] font-bold px-2.5 py-2 rounded-xl bg-gray-100/90 hover:bg-gray-200 text-gray-700 text-center truncate">Semua</a>
+                    <a href="#katalog" @click="activeFilter = 'pakaian'; mobileMenuOpen = false" class="text-[11px] font-bold px-2.5 py-2 rounded-xl bg-gray-100/90 hover:bg-gray-200 text-gray-700 text-center truncate">👕 Pakaian</a>
+                    <a href="#katalog" @click="activeFilter = 'sepatu'; mobileMenuOpen = false" class="text-[11px] font-bold px-2.5 py-2 rounded-xl bg-gray-100/90 hover:bg-gray-200 text-gray-700 text-center truncate">👟 Sepatu</a>
+                    <a href="#katalog" @click="activeFilter = 'tas'; mobileMenuOpen = false" class="text-[11px] font-bold px-2.5 py-2 rounded-xl bg-gray-100/90 hover:bg-gray-200 text-gray-700 text-center truncate">🎒 Tas</a>
+                    <a href="#katalog" @click="activeFilter = 'aksesoris'; mobileMenuOpen = false" class="text-[11px] font-bold px-2.5 py-2 rounded-xl bg-gray-100/90 hover:bg-gray-200 text-gray-700 text-center truncate">🥊 Aksesoris</a>
+                    <a href="#promo-showcase" @click="mobileMenuOpen = false" class="text-[11px] font-black px-2.5 py-2 rounded-xl bg-red-600 text-white text-center truncate">🔥 Promo</a>
                 </div>
 
-                <!-- Shortcut Lacak & Lokasi -->
-                <div class="grid grid-cols-2 gap-2">
-                    <a href="{{ route('order.track') }}" class="flex items-center justify-center gap-1.5 py-2 rounded-xl bg-gray-900 hover:bg-red-600 text-white text-[11px] font-extrabold uppercase tracking-wider transition">
-                        ðŸ“¦ Lacak Pesanan
+                <div class="px-2 grid grid-cols-2 gap-2">
+                    <a href="{{ route('order.track') }}" class="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-gray-900 hover:bg-red-600 text-white text-xs font-black uppercase tracking-wider transition">
+                        📦 Lacak Pesanan
                     </a>
-                    <a href="{{ $storeMapsUrl }}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 py-2 rounded-xl bg-red-50 text-red-600 border border-red-200/80 text-[11px] font-extrabold uppercase tracking-wider transition">
-                        ðŸ“ Lokasi Store
+                    <a href="{{ $storeMapsUrl }}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-red-50 text-red-600 border border-red-200 text-xs font-black uppercase tracking-wider transition">
+                        📍 Lokasi Store
                     </a>
                 </div>
 
-                <!-- Kartu Akun Ringkas -->
-                @if (Route::has('login'))
-                    @auth
-                        <div class="bg-gray-50/90 border border-gray-200/80 rounded-2xl p-2.5 space-y-2">
-                            <div class="flex items-center justify-between gap-2">
-                                <div class="flex items-center gap-2.5 min-w-0">
-                                    @if($userAvatarUrl)
-                                        <img src="{{ $userAvatarUrl }}" alt="{{ Auth::user()->name }}" class="w-8 h-8 rounded-full object-cover border border-gray-200 shrink-0">
-                                    @else
-                                        <div class="w-8 h-8 rounded-full bg-red-600 text-white flex items-center justify-center font-black text-xs shrink-0">
-                                            {{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
-                                        </div>
-                                    @endif
-                                    <div class="min-w-0">
-                                        <p class="text-xs font-extrabold text-gray-900 truncate">{{ Auth::user()->name }}</p>
-                                        <p class="text-[10px] text-gray-500 uppercase font-semibold tracking-wider">{{ Auth::user()->role }}</p>
+                <div class="border-t border-gray-100 pt-4 px-2 space-y-2">
+                    @if (Route::has('login'))
+                        @auth
+                            <div class="flex items-center gap-3 mb-4 px-2">
+                                @if($userAvatarUrl)
+                                    <img src="{{ $userAvatarUrl }}" alt="{{ Auth::user()->name }}" class="w-10 h-10 rounded-full object-cover border border-gray-200 shrink-0">
+                                @else
+                                    <div class="w-10 h-10 rounded-full bg-red-100 text-red-600 flex items-center justify-center font-black text-sm shrink-0">
+                                        {{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
                                     </div>
-                                </div>
-
-                                @if(Auth::user()->role === 'admin')
-                                    <a href="{{ route('admin.dashboard') }}" class="shrink-0 bg-gray-900 text-white font-bold text-[10px] uppercase tracking-wider px-3 py-1.5 rounded-lg">Admin</a>
-                                @elseif(Auth::user()->role === 'owner' && Route::has('owner.dashboard'))
-                                    <a href="{{ route('owner.dashboard') }}" class="shrink-0 bg-gray-900 text-white font-bold text-[10px] uppercase tracking-wider px-3 py-1.5 rounded-lg">Owner</a>
                                 @endif
+                                <div class="flex flex-col">
+                                    <span class="text-sm font-bold text-gray-900">{{ Auth::user()->name }}</span>
+                                    <span class="text-[10px] text-gray-500 uppercase font-semibold">{{ Auth::user()->role }}</span>
+                                </div>
                             </div>
 
-                            <div class="grid grid-cols-3 gap-1.5">
-                                <a href="{{ route('profile.edit') }}" class="text-center bg-white hover:bg-gray-100 border border-gray-200/80 text-gray-700 font-bold text-[11px] py-1.5 rounded-lg transition">Profil</a>
-                                <a href="{{ route('customer.orders') }}" class="text-center bg-white hover:bg-gray-100 border border-gray-200/80 text-gray-700 font-bold text-[11px] py-1.5 rounded-lg transition">Pesanan</a>
-                                <form method="POST" action="{{ route('logout') }}" @submit="localStorage.removeItem('cart_items')">
-                                    @csrf
-                                    <button type="submit" class="w-full text-center bg-red-50 hover:bg-red-100 border border-red-200/70 text-red-600 font-bold text-[11px] py-1.5 rounded-lg transition">Keluar</button>
-                                </form>
+                            @if(Auth::user()->role === 'admin')
+                                <a href="{{ route('admin.dashboard') }}" class="block w-full text-center bg-gray-900 text-white font-bold text-xs uppercase tracking-widest py-3 rounded-lg mb-2">Panel Admin</a>
+                            @elseif(Auth::user()->role === 'owner' && Route::has('owner.dashboard'))
+                                <a href="{{ route('owner.dashboard') }}" class="block w-full text-center bg-gray-900 text-white font-bold text-xs uppercase tracking-widest py-3 rounded-lg mb-2">Owner Panel</a>
+                            @endif
+
+                            <a href="{{ route('profile.edit') }}" class="block w-full text-center bg-gray-100 text-gray-700 font-bold text-xs uppercase tracking-widest py-3 rounded-lg mb-2">Profil Saya</a>
+                            <a href="{{ route('customer.orders') }}" class="block w-full text-center bg-gray-100 text-gray-700 font-bold text-xs uppercase tracking-widest py-3 rounded-lg mb-2">Pesanan Saya</a>
+
+                            <form method="POST" action="{{ route('logout') }}" @submit="localStorage.removeItem('cart_items')">
+                                @csrf
+                                <button type="submit" class="block w-full text-center bg-red-50 text-red-600 font-bold text-xs uppercase tracking-widest py-3 rounded-lg">Log Out</button>
+                            </form>
+                        @else
+                            <div class="flex gap-2">
+                                <a href="{{ route('login') }}" class="flex-1 text-center bg-gray-100 text-gray-700 font-bold text-xs uppercase tracking-widest py-3 rounded-lg">Log in</a>
+                                <a href="{{ route('register') }}" class="flex-1 text-center bg-gray-900 text-white font-bold text-xs uppercase tracking-widest py-3 rounded-lg">Daftar</a>
                             </div>
-                        </div>
-                    @else
-                        <div class="grid grid-cols-2 gap-2 pt-0.5">
-                            <a href="{{ route('login') }}" class="text-center bg-gray-100 text-gray-800 font-bold text-xs uppercase tracking-wider py-2.5 rounded-xl">Log in</a>
-                            <a href="{{ route('register') }}" class="text-center bg-gray-900 text-white font-bold text-xs uppercase tracking-wider py-2.5 rounded-xl">Daftar</a>
-                        </div>
-                    @endauth
-                @endif
+                        @endauth
+                    @endif
+                </div>
             </div>
         </div>
     </nav>
@@ -610,7 +598,7 @@
     ========================================================================== -->
     <div class="relative bg-gray-900 overflow-hidden">
         <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(#ef4444 1px, transparent 1px); background-size: 24px 24px;"></div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-28 relative z-10 flex flex-col items-center text-center">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 relative z-10 flex flex-col items-center text-center">
             <span class="text-red-500 font-bold tracking-widest uppercase mb-3 text-sm">New Collection 2026</span>
             <h2 class="text-4xl md:text-6xl font-black text-white tracking-tight uppercase mb-6 leading-tight">
                 Your Journey <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-red-700">Our Gear</span>
@@ -623,7 +611,7 @@
                     Lihat Katalog
                 </a>
                 <a href="#promo-showcase" @click="activeFilter = 'promo'" class="bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold px-7 py-3.5 rounded-md uppercase tracking-wider transition backdrop-blur-sm">
-                    âš¡ Lihat Diskon & Promo
+                    ⚡ Lihat Diskon & Promo
                 </a>
             </div>
         </div>
@@ -734,7 +722,7 @@
                                 <!-- Subjudul Kecil -->
                                 <div class="mt-3 sm:mt-4 flex items-center justify-center gap-2 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.2em] text-gray-300">
                                     <span>SPORTMANIA</span>
-                                    <span class="text-red-500">â€¢</span>
+                                    <span class="text-red-500">•</span>
                                     <span x-text="slide.subtitle"></span>
                                 </div>
 
@@ -818,7 +806,7 @@
                     <button type="button" @click="activeFilter = 'aksesoris'" :class="activeFilter === 'aksesoris' ? 'bg-gray-900 text-white' : 'text-gray-600 hover:bg-gray-100'" class="px-3.5 py-2 rounded-lg text-xs font-bold uppercase transition">Aksesoris</button>
 
                     <button type="button" @click="activeFilter = 'promo'" :class="activeFilter === 'promo' ? 'bg-red-600 text-white shadow-md' : 'bg-red-50 text-red-600 hover:bg-red-100 border border-red-200'" class="px-3.5 py-2 rounded-lg text-xs font-black uppercase tracking-wider transition flex items-center gap-1">
-                        ðŸ”¥ PROMO
+                        🔥 PROMO
                     </button>
                 </div>
 
@@ -846,7 +834,7 @@
                 <span class="text-gray-400 text-[11px]" x-text="'(' + visibleProductsCount + ' produk)'"></span>
             </div>
             <button type="button" @click="resetFilters()" class="text-red-600 hover:text-red-700 font-black uppercase tracking-wider text-[11px]">
-                âœ• Reset Filter
+                ✕ Reset Filter
             </button>
         </div>
 
@@ -920,7 +908,7 @@
                         </span>
                     @elseif($hasDiscount)
                         <span class="absolute top-3 right-3 sm:top-4 sm:right-4 z-10 bg-red-600 text-white text-[9px] sm:text-[10px] font-black px-2 py-1 sm:px-3 sm:py-1.5 rounded-lg uppercase tracking-wider shadow-md animate-pulse pointer-events-none">
-                            âš¡ SALE
+                            ⚡ SALE
                         </span>
                     @endif
 
@@ -955,7 +943,7 @@
                                 @endif
                             </span>
 
-                            <span class="text-gray-300">â€¢</span>
+                            <span class="text-gray-300">•</span>
 
                             <span class="font-semibold {{ $soldCount > 0 ? 'text-gray-600' : 'text-gray-400' }}">
                                 {{ $soldCount > 0 ? number_format($soldCount, 0, ',', '.') . ' Terjual' : '0 Terjual' }}
@@ -991,7 +979,7 @@
 
             @if($products->isNotEmpty())
                 <div x-show="visibleProductsCount === 0" x-cloak style="order: 99999;" class="col-span-full py-14 text-center bg-white rounded-3xl border border-gray-200/80 shadow-sm">
-                    <div class="w-16 h-16 bg-red-50 text-red-600 rounded-2xl flex items-center justify-center mx-auto mb-4 text-2xl">ðŸ”</div>
+                    <div class="w-16 h-16 bg-red-50 text-red-600 rounded-2xl flex items-center justify-center mx-auto mb-4 text-2xl">🔍</div>
                     <h4 class="text-lg font-black text-gray-900 mb-1">Produk Tidak Ditemukan</h4>
                     <p class="text-xs text-gray-500 font-medium max-w-md mx-auto mb-5">Tidak ada produk yang cocok dengan kategori atau kata kunci pencarian saat ini.</p>
                     <button type="button" @click="resetFilters()" class="bg-gray-900 hover:bg-red-600 text-white text-xs font-bold uppercase tracking-wider px-6 py-3 rounded-xl transition">
@@ -1019,7 +1007,7 @@
                 <div>
                     <div class="bg-gray-900 px-6 py-4 flex justify-between items-center">
                         <span class="text-xs font-black uppercase tracking-widest text-red-500" x-text="selectedProduct.category"></span>
-                        <button type="button" @click="selectedProduct = null" class="text-gray-400 hover:text-white text-sm font-bold">âœ• Tutup</button>
+                        <button type="button" @click="selectedProduct = null" class="text-gray-400 hover:text-white text-sm font-bold">✕ Tutup</button>
                     </div>
 
                     <div class="p-6 space-y-5">
@@ -1037,11 +1025,11 @@
 
                                 <div class="flex items-center gap-2 mt-1 text-xs">
                                     <span class="inline-flex items-center gap-1 font-bold text-amber-500">
-                                        <span>â˜…</span>
+                                        <span>★</span>
                                         <span class="text-gray-900" x-text="selectedProduct.review_count > 0 ? Number(selectedProduct.avg_rating).toFixed(1) : '0.0'"></span>
                                         <span class="text-gray-400 font-medium" x-text="'(' + selectedProduct.review_count + ' ulasan)'"></span>
                                     </span>
-                                    <span class="text-gray-300">â€¢</span>
+                                    <span class="text-gray-300">•</span>
                                     <span class="text-gray-600 font-semibold" x-text="selectedProduct.sold_count + ' Terjual'"></span>
                                 </div>
 
@@ -1073,7 +1061,7 @@
                                             <p class="text-xs font-bold" x-text="(v.size || 'All Size') + ' - ' + (v.color || '-')"></p>
                                             <p class="text-[10px]" :class="v.stock == 0 ? 'text-red-500 font-bold' : 'text-gray-500'" x-text="v.stock == 0 ? 'Stok Habis' : 'Stok: ' + v.stock"></p>
                                         </div>
-                                        <span x-show="selectedVariantIndex === idx && v.stock > 0" class="text-red-600 font-black text-xs">âœ“</span>
+                                        <span x-show="selectedVariantIndex === idx && v.stock > 0" class="text-red-600 font-black text-xs">✓</span>
                                     </button>
                                 </template>
                             </div>
@@ -1270,7 +1258,7 @@
                             <div class="flex justify-between items-start">
                                 <span class="text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full backdrop-blur-md bg-white/20 text-white border border-white/20" x-text="cat.subtitle"></span>
                                 <span class="w-8 h-8 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-xs font-bold transition-transform group-hover:rotate-45"
-                                      :class="activeCategory === cat.id ? 'bg-red-600 text-white' : ''">â†—</span>
+                                      :class="activeCategory === cat.id ? 'bg-red-600 text-white' : ''">↗</span>
                             </div>
 
                             <div class="space-y-1">
@@ -1308,7 +1296,7 @@
                                    class="inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white font-bold text-xs uppercase tracking-wider px-8 py-4 rounded-xl transition-all shadow-lg shadow-red-600/30 hover:scale-105 active:scale-95">
                                     <span>
                                         <template x-if="{{ json_encode($showcaseData['cta_text']) }}">
-                                            <span x-text="{{ json_encode($showcaseData['cta_text']) }}"></span>
+                                            <span x-text="String({{ json_encode($showcaseData['cta_text']) }}).replace(/\?+/g, '').trim()"></span>
                                         </template>
                                         <template x-if="!{{ json_encode($showcaseData['cta_text']) }}">
                                             <span>Belanja Kategori <span x-text="cat.name"></span></span>
@@ -1334,10 +1322,10 @@
     </section>
 
     <!-- DARK SECTION: STOREFRONT BANNER & BRAND STORY -->
-    <section class="bg-[#050507] text-white relative overflow-hidden pt-14 pb-20 sm:pt-24 sm:pb-32 border-t border-gray-900 z-0">
+    <section class="bg-[#050507] text-white relative overflow-hidden pt-24 pb-32 border-t border-gray-900 z-0">
         <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[700px] bg-red-900/15 blur-[150px] pointer-events-none rounded-full"></div>
 
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-12 sm:space-y-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-24">
             <div class="relative w-full h-[330px] sm:h-[620px] rounded-[2rem] sm:rounded-[3rem] overflow-hidden shadow-[0_30px_100px_rgba(220,38,38,0.15)] border border-white/10 group">
                 <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=1600&auto=format&fit=crop" alt="Sport Mania Store" loading="lazy" class="absolute inset-0 w-full h-full object-cover filter brightness-[0.4] contrast-[1.1] group-hover:scale-105 transition-transform duration-[2s] ease-out">
                 <div class="absolute inset-0 bg-gradient-to-t from-[#050507] via-black/30 to-transparent"></div>
@@ -1346,17 +1334,17 @@
                     <span class="inline-block bg-black/40 border border-white/20 text-red-400 text-[10px] sm:text-xs font-black uppercase tracking-[0.4em] px-6 py-2.5 rounded-full backdrop-blur-md shadow-2xl">
                         Flagship Store & Headquarters
                     </span>
-                    <h2 class="text-3xl sm:text-7xl lg:text-8xl font-black uppercase tracking-tighter italic text-white drop-shadow-[0_10px_20px_rgba(0,0,0,0.8)] leading-none pt-1">
+                    <h2 class="text-5xl sm:text-7xl lg:text-8xl font-black uppercase tracking-tighter italic text-white drop-shadow-[0_10px_20px_rgba(0,0,0,0.8)] leading-none pt-2">
                         BUILT FOR <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-red-700 pr-6">CHAMPIONS</span>
                     </h2>
                     <p class="text-gray-200 text-xs sm:text-sm font-semibold max-w-2xl tracking-wide opacity-95">
-                        ðŸ“ {{ $storeAddress }}
+                        📍 {{ $storeAddress }}
                     </p>
                     <div class="pt-1">
                         <a href="{{ $storeMapsUrl }}" target="_blank" rel="noopener noreferrer"
                            class="inline-flex items-center gap-2 bg-white/15 hover:bg-red-600 text-white border border-white/25 hover:border-red-600 backdrop-blur-md font-bold text-xs uppercase tracking-widest px-6 py-3 rounded-full transition-all shadow-xl">
                             <span>Buka Rute di Google Maps</span>
-                            <span>â†—</span>
+                            <span>↗</span>
                         </a>
                     </div>
                 </div>
@@ -1376,13 +1364,13 @@
                 </p>
                 <div class="flex flex-wrap items-center justify-center gap-4 text-xs font-bold text-gray-200">
                     <span class="flex items-center gap-2.5 bg-white/10 hover:bg-white/15 transition-colors px-6 py-3 rounded-full border border-white/20 backdrop-blur-md shadow-lg">
-                        ðŸ›¡ï¸ 100% Original Guaranteed
+                        🛡️ 100% Original Guaranteed
                     </span>
                     <span class="flex items-center gap-2.5 bg-white/10 hover:bg-white/15 transition-colors px-6 py-3 rounded-full border border-white/20 backdrop-blur-md shadow-lg">
-                        ðŸ“ Free Ongkir Malang Kota ({{ $freeShippingRadiusKm }} km)
+                        📍 Free Ongkir Malang Kota ({{ $freeShippingRadiusKm }} km)
                     </span>
                     <span class="flex items-center gap-2.5 bg-white/10 hover:bg-white/15 transition-colors px-6 py-3 rounded-full border border-white/20 backdrop-blur-md shadow-lg">
-                        âš¡ Instant WhatsApp Checkout
+                        ⚡ Instant WhatsApp Checkout
                     </span>
                 </div>
             </div>
@@ -1415,25 +1403,25 @@
                         <a href="#katalog" @click="activeFilter = 'semua'; searchQuery = 'Nike'; scrollToCatalog()" class="group/link block bg-gray-50 hover:bg-red-50 rounded-2xl p-4 transition-colors">
                             <div class="flex items-center justify-between">
                                 <span class="text-sm font-bold text-gray-700 group-hover/link:text-red-700 transition-colors">Nike Pro Combat</span>
-                                <span class="text-red-600 font-black opacity-0 -translate-x-2 group-hover/link:opacity-100 group-hover/link:translate-x-0 transition-all duration-300">â†—</span>
+                                <span class="text-red-600 font-black opacity-0 -translate-x-2 group-hover/link:opacity-100 group-hover/link:translate-x-0 transition-all duration-300">↗</span>
                             </div>
                         </a>
                         <a href="#katalog" @click="activeFilter = 'semua'; searchQuery = 'Adidas'; scrollToCatalog()" class="group/link block bg-gray-50 hover:bg-red-50 rounded-2xl p-4 transition-colors">
                             <div class="flex items-center justify-between">
                                 <span class="text-sm font-bold text-gray-700 group-hover/link:text-red-700 transition-colors">Adidas Performance</span>
-                                <span class="text-red-600 font-black opacity-0 -translate-x-2 group-hover/link:opacity-100 group-hover/link:translate-x-0 transition-all duration-300">â†—</span>
+                                <span class="text-red-600 font-black opacity-0 -translate-x-2 group-hover/link:opacity-100 group-hover/link:translate-x-0 transition-all duration-300">↗</span>
                             </div>
                         </a>
                         <a href="#katalog" @click="activeFilter = 'semua'; searchQuery = 'Puma'; scrollToCatalog()" class="group/link block bg-gray-50 hover:bg-red-50 rounded-2xl p-4 transition-colors">
                             <div class="flex items-center justify-between">
                                 <span class="text-sm font-bold text-gray-700 group-hover/link:text-red-700 transition-colors">Puma Speed Series</span>
-                                <span class="text-red-600 font-black opacity-0 -translate-x-2 group-hover/link:opacity-100 group-hover/link:translate-x-0 transition-all duration-300">â†—</span>
+                                <span class="text-red-600 font-black opacity-0 -translate-x-2 group-hover/link:opacity-100 group-hover/link:translate-x-0 transition-all duration-300">↗</span>
                             </div>
                         </a>
                         <a href="#katalog" @click="activeFilter = 'semua'; searchQuery = 'Sport Mania'; scrollToCatalog()" class="group/link block bg-gray-50 hover:bg-red-50 rounded-2xl p-4 transition-colors border border-transparent hover:border-red-200">
                             <div class="flex items-center justify-between">
                                 <span class="text-sm font-bold text-red-600 transition-colors">Sport Mania Original Excl.</span>
-                                <span class="text-red-600 font-black opacity-0 -translate-x-2 group-hover/link:opacity-100 group-hover/link:translate-x-0 transition-all duration-300">â†—</span>
+                                <span class="text-red-600 font-black opacity-0 -translate-x-2 group-hover/link:opacity-100 group-hover/link:translate-x-0 transition-all duration-300">↗</span>
                             </div>
                         </a>
                     </div>
@@ -1499,12 +1487,12 @@
 
                     <!-- Alamat Offline Store -->
                     <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 space-y-2">
-                        <p class="text-[10px] font-black uppercase tracking-widest text-red-400">ðŸ“ Alamat Offline Store</p>
+                        <p class="text-[10px] font-black uppercase tracking-widest text-red-400">📍 Alamat Offline Store</p>
                         <p class="text-xs text-gray-300 leading-relaxed font-medium">{{ $storeAddress }}</p>
                         <a href="{{ $storeMapsUrl }}" target="_blank" rel="noopener noreferrer"
                            class="inline-flex items-center gap-1.5 text-[11px] font-bold text-white hover:text-red-400 transition">
                             <span>Lihat di Google Maps</span>
-                            <span>â†—</span>
+                            <span>↗</span>
                         </a>
                     </div>
 
@@ -1545,7 +1533,7 @@
                     <h4 class="font-black text-xs uppercase tracking-[0.2em] text-white">Tentang Kami</h4>
                     <ul class="space-y-3 text-xs text-gray-400 font-medium">
                         <li><button type="button" @click="openInfo('tentang')" class="hover:text-white transition text-left cursor-pointer">Tentang Sport Mania</button></li>
-                        <li><a href="{{ $storeMapsUrl }}" target="_blank" rel="noopener noreferrer" class="hover:text-white transition text-red-400 font-bold">Lokasi Toko (Google Maps) â†—</a></li>
+                        <li><a href="{{ $storeMapsUrl }}" target="_blank" rel="noopener noreferrer" class="hover:text-white transition text-red-400 font-bold">Lokasi Toko (Google Maps) ↗</a></li>
                         <li><a href="https://wa.me/6282234548092?text=Halo%20Admin%20Sport%20Mania,%20saya%20tertarik%20kerja%20sama%20brand." target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Promosikan Brand Anda</a></li>
                         <li><button type="button" @click="openInfo('tentang')" class="hover:text-white transition text-left cursor-pointer">Pers / Media</button></li>
                         <li><button type="button" @click="openInfo('tentang')" class="hover:text-white transition text-left cursor-pointer">Karir & Internship</button></li>
@@ -1565,21 +1553,21 @@
                                 <button type="submit" @click="newsletterPref = 'Pria'" class="flex-1 bg-white hover:bg-red-600 text-black hover:text-white font-bold text-xs uppercase tracking-wider py-2.5 rounded-xl transition cursor-pointer">Pria</button>
                                 <button type="button" @click="if ($el.closest('form').reportValidity()) submitNewsletter('Wanita')" class="flex-1 bg-white hover:bg-red-600 text-black hover:text-white font-bold text-xs uppercase tracking-wider py-2.5 rounded-xl transition cursor-pointer">Wanita</button>
                             </div>
-                            <p x-show="newsletterSuccess" x-transition x-cloak class="text-[11px] font-bold text-emerald-400" x-text="'âœ“ Terima kasih telah berlangganan newsletter Sport Mania (' + newsletterPref + ')!'"></p>
+                            <p x-show="newsletterSuccess" x-transition x-cloak class="text-[11px] font-bold text-emerald-400" x-text="'✓ Terima kasih telah berlangganan newsletter Sport Mania (' + newsletterPref + ')!'"></p>
                         </form>
                     </div>
                     <div class="space-y-3 pt-2">
                         <h4 class="font-black text-xs uppercase tracking-[0.2em] text-white">Download App Kami</h4>
                         <div class="grid grid-cols-2 lg:grid-cols-1 gap-2.5">
                             <button type="button" @click="openInfo('app')" class="w-full text-left bg-white/5 border border-white/10 rounded-xl p-2.5 flex items-center gap-3 cursor-pointer hover:bg-white/10 transition">
-                                <span class="text-xl">ðŸ¤–</span>
+                                <span class="text-xl">🤖</span>
                                 <div>
                                     <p class="text-[9px] text-gray-400 uppercase font-bold">Get It On</p>
                                     <p class="text-xs font-bold text-white">Google Play</p>
                                 </div>
                             </button>
                             <button type="button" @click="openInfo('app')" class="w-full text-left bg-white/5 border border-white/10 rounded-xl p-2.5 flex items-center gap-3 cursor-pointer hover:bg-white/10 transition">
-                                <span class="text-xl">ðŸ</span>
+                                <span class="text-xl">🍏</span>
                                 <div>
                                     <p class="text-[9px] text-gray-400 uppercase font-bold">Download on the</p>
                                     <p class="text-xs font-bold text-white">App Store</p>
@@ -1596,7 +1584,7 @@
                     <button type="button" @click="openInfo('privasi')" class="hover:text-white transition cursor-pointer">Kebijakan Privasi</button>
                     <button type="button" @click="openInfo('syarat')" class="hover:text-white transition cursor-pointer">Persyaratan dan Ketentuan</button>
                 </div>
-                <p>Â© 2026 Eka Bagus Karisma & Aditya Panji Pratama. Proyek Tugas Akhir S1 Pendidikan Teknik Informatika UM.</p>
+                <p>© 2026 Eka Bagus Karisma & Aditya Panji Pratama. Proyek Tugas Akhir S1 Pendidikan Teknik Informatika UM.</p>
             </div>
         </div>
 
@@ -1614,12 +1602,12 @@
                         <span class="inline-block bg-red-50 text-red-600 text-[10px] font-black uppercase tracking-widest px-2.5 py-1 rounded-lg" x-text="infoModal.badge"></span>
                         <h3 class="text-lg font-black text-gray-900 mt-1.5" x-text="infoModal.title"></h3>
                     </div>
-                    <button type="button" @click="infoModal.open = false" class="w-8 h-8 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-600 flex items-center justify-center font-bold text-xs cursor-pointer" aria-label="Tutup modal">âœ•</button>
+                    <button type="button" @click="infoModal.open = false" class="w-8 h-8 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-600 flex items-center justify-center font-bold text-xs cursor-pointer" aria-label="Tutup modal">✕</button>
                 </div>
                 <p class="text-xs text-gray-600 leading-relaxed whitespace-pre-line" x-text="infoModal.content"></p>
                 <div class="pt-2 flex flex-wrap justify-end gap-2">
                     <a href="{{ $storeMapsUrl }}" target="_blank" rel="noopener noreferrer" class="bg-slate-100 hover:bg-slate-200 text-gray-800 text-xs font-bold uppercase tracking-wider px-4 py-2.5 rounded-xl transition">
-                        ðŸ“ Google Maps Store
+                        📍 Google Maps Store
                     </a>
                     <a href="https://wa.me/6282234548092" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold uppercase tracking-wider px-4 py-2.5 rounded-xl transition">
                         Chat CS WhatsApp

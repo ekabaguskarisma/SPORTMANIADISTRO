@@ -162,7 +162,7 @@
 
                 <div class="flex items-center gap-3">
                     <a href="{{ route('home') }}" class="text-xs font-bold text-slate-300 hover:text-white bg-slate-900 hover:bg-slate-800 px-3.5 py-2 rounded-xl border border-slate-800 transition">
-                        â† Lanjut Belanja
+                        ← Lanjut Belanja
                     </a>
                     <a href="{{ route('customer.cart') }}" class="relative p-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 transition" title="Keranjang Belanja">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
@@ -186,7 +186,7 @@
                         </div>
                         <span>{{ session('success') }}</span>
                     </div>
-                    <button type="button" @click="show = false" class="text-emerald-600 hover:text-emerald-900 text-xs font-black px-2 py-1 rounded-lg hover:bg-emerald-100 transition">âœ•</button>
+                    <button type="button" @click="show = false" class="text-emerald-600 hover:text-emerald-900 text-xs font-black px-2 py-1 rounded-lg hover:bg-emerald-100 transition">✕</button>
                 </div>
             @endif
 
@@ -199,7 +199,7 @@
                         <div class="w-7 h-7 rounded-lg bg-rose-500 text-white flex items-center justify-center shrink-0 font-black">!</div>
                         <span>{{ session('error') }}</span>
                     </div>
-                    <button type="button" @click="show = false" class="text-rose-600 hover:text-rose-900 text-xs font-black px-2 py-1 rounded-lg hover:bg-rose-100 transition">âœ•</button>
+                    <button type="button" @click="show = false" class="text-rose-600 hover:text-rose-900 text-xs font-black px-2 py-1 rounded-lg hover:bg-rose-100 transition">✕</button>
                 </div>
             @endif
 
@@ -246,7 +246,7 @@
                      x-cloak
                      class="bg-white rounded-3xl border border-slate-200/80 p-10 text-center shadow-sm mb-5">
                     <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3 text-xl">
-                        ðŸ“¦
+                        📦
                     </div>
                     <h3 class="text-sm font-black text-slate-900">Belum Ada Pesanan di Tab Ini</h3>
                     <p class="text-xs text-slate-500 mt-1 mb-4">Tidak ada transaksi dengan status <span class="font-bold uppercase text-slate-700" x-text="statusFilter"></span> saat ini.</p>
@@ -297,10 +297,10 @@
                             : (filled($order->name ?? null) ? $order->name : (auth()->user()->name ?? '-'));
                         $waProofNote = $proofUrl ? 'Sudah diunggah di website' : 'Belum diunggah';
                         $waText = "Halo Admin Sport Mania Distro, saya ingin konfirmasi pembayaran pesanan:\n"
-                            . "â€¢ No. Pesanan: #{$orderCode}\n"
-                            . "â€¢ Nama: {$waCustomerName}\n"
-                            . "â€¢ Metode Bayar: {$paymentMethodUpper} ({$waProofNote})\n"
-                            . "â€¢ Total Tagihan: {$totalFormatted}";
+                            . "• No. Pesanan: #{$orderCode}\n"
+                            . "• Nama: {$waCustomerName}\n"
+                            . "• Metode Bayar: {$paymentMethodUpper} ({$waProofNote})\n"
+                            . "• Total Tagihan: {$totalFormatted}";
                         $waAdminUrl = 'https://wa.me/6282234548092?text=' . rawurlencode($waText);
 
                         $defaultBadgeClass = match($statusNormalized) {
@@ -336,7 +336,7 @@
                         <div class="px-6 py-4 bg-slate-50/80 border-b border-slate-200/70 flex flex-wrap items-center justify-between gap-3">
                             <div class="flex flex-wrap items-center gap-2.5">
                                 <span class="text-xs font-black text-slate-900 tracking-tight">#{{ $orderCode }}</span>
-                                <span class="text-slate-300">â€¢</span>
+                                <span class="text-slate-300">•</span>
                                 <span class="text-xs text-slate-500 font-medium tabular-nums">{{ optional($order->created_at)->format('d M Y, H:i') ?? '-' }}</span>
                                 <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-600">
                                     {{ $paymentMethodUpper }}
@@ -351,11 +351,11 @@
                                 @if(!$isCod)
                                     @if($paymentStatus === 'paid')
                                         <span class="text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-                                            âœ“ Lunas
+                                            ✓ Lunas
                                         </span>
                                     @elseif($paymentStatus === 'pending_verification')
                                         <span class="text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
-                                            â³ Verifikasi Bayar
+                                            ⏳ Verifikasi Bayar
                                         </span>
                                     @elseif($paymentStatus === 'rejected')
                                         <span class="text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200">
@@ -410,7 +410,7 @@
                                         </span>
                                         <div>
                                             <span class="font-bold">Bukti Pembayaran Sedang Diverifikasi Admin</span>
-                                            <span class="text-[11px] text-blue-700 block sm:inline sm:ml-1.5">â€¢ Anda dapat memeriksa atau mengganti foto bukti jika keliru.</span>
+                                            <span class="text-[11px] text-blue-700 block sm:inline sm:ml-1.5">• Anda dapat memeriksa atau mengganti foto bukti jika keliru.</span>
                                         </div>
                                     </div>
                                     <button type="button"
@@ -441,7 +441,7 @@
                             @elseif($paymentStatus === 'paid' && $proofUrl)
                                 <div class="px-6 py-2.5 bg-emerald-50/70 border-b border-emerald-100 flex items-center justify-between gap-3 text-xs">
                                     <div class="flex items-center gap-2 text-emerald-800">
-                                        <span class="w-5 h-5 rounded-md bg-emerald-600 text-white flex items-center justify-center text-[10px] font-black shrink-0">âœ“</span>
+                                        <span class="w-5 h-5 rounded-md bg-emerald-600 text-white flex items-center justify-center text-[10px] font-black shrink-0">✓</span>
                                         <span class="font-semibold">Pembayaran telah diverifikasi & dinyatakan lunas oleh Admin.</span>
                                     </div>
                                     <button type="button"
@@ -468,7 +468,7 @@
                                         @click='copyResi(@json($resi), {{ $order->id }})'
                                         class="text-[11px] font-bold text-purple-700 hover:text-purple-900 bg-white hover:bg-purple-100 px-3 py-1 rounded-lg border border-purple-200 transition">
                                     <span x-show="copiedResiId !== {{ $order->id }}">Salin Resi</span>
-                                    <span x-show="copiedResiId === {{ $order->id }}" x-cloak class="text-emerald-600">âœ“ Tersalin</span>
+                                    <span x-show="copiedResiId === {{ $order->id }}" x-cloak class="text-emerald-600">✓ Tersalin</span>
                                 </button>
                             </div>
                         @endif
@@ -501,7 +501,7 @@
                                             <img src="{{ $prodImg }}" alt="{{ $displayProductName }}" class="w-16 h-16 rounded-2xl object-cover border border-slate-200/80 shrink-0 shadow-sm">
                                         @else
                                             <div class="w-16 h-16 rounded-2xl bg-slate-100 border border-slate-200/80 flex items-center justify-center text-2xl shrink-0">
-                                                ðŸ‘•
+                                                👕
                                             </div>
                                         @endif
 
@@ -526,7 +526,7 @@
                                             </div>
 
                                             <p class="text-xs text-slate-500 mt-1 tabular-nums">
-                                                {{ $qty }} pcs Ã— Rp {{ number_format($price, 0, ',', '.') }}
+                                                {{ $qty }} pcs × Rp {{ number_format($price, 0, ',', '.') }}
                                             </p>
                                         </div>
                                     </div>
@@ -540,13 +540,13 @@
                                         @if($statusNormalized === 'selesai' && $prod)
                                             @if($existingReview)
                                                 <span class="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-xl border border-emerald-200">
-                                                    âœ“ â˜… {{ $existingReview->rating }}/5 Diulas
+                                                    ✓ ★ {{ $existingReview->rating }}/5 Diulas
                                                 </span>
                                             @else
                                                 <button type="button"
                                                         @click='openReviewModal({{ $prod->id }}, @json($displayProductName), {{ $order->id }})'
                                                         class="inline-flex items-center gap-1 text-[11px] font-bold text-amber-700 hover:text-white bg-amber-50 hover:bg-amber-500 px-3 py-1.5 rounded-xl border border-amber-200 transition">
-                                                    â˜… Beri Ulasan
+                                                    ★ Beri Ulasan
                                                 </button>
                                             @endif
                                         @endif
@@ -591,7 +591,7 @@
                                     <button type="button"
                                             @click='openConfirmModal("complete", @json($orderCode), @json(route("customer.orders.complete", $order->id)))'
                                             class="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider text-white bg-slate-900 hover:bg-emerald-600 px-4 py-2 rounded-xl transition shadow-sm">
-                                        âœ“ Pesanan Diterima
+                                        ✓ Pesanan Diterima
                                     </button>
                                 @endif
 
@@ -605,12 +605,12 @@
                 @empty
                     <div class="bg-white rounded-3xl border border-slate-200/80 p-12 text-center shadow-sm">
                         <div class="w-16 h-16 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-4 text-2xl">
-                            ðŸ›ï¸
+                            🛍️
                         </div>
                         <h3 class="text-base font-black text-slate-900">Belum Ada Riwayat Pesanan</h3>
                         <p class="text-xs text-slate-500 mt-1 mb-6 max-w-sm mx-auto">Anda belum pernah melakukan transaksi. Yuk jelajahi koleksi jersey dan perlengkapan olahraga terbaru kami!</p>
                         <a href="{{ route('home') }}" class="inline-flex items-center gap-2 bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700 text-white text-xs font-black uppercase tracking-wider px-6 py-3 rounded-xl transition shadow-lg shadow-red-600/25">
-                            Mulai Belanja Sekarang â†’
+                            Mulai Belanja Sekarang →
                         </a>
                     </div>
                 @endforelse
@@ -621,7 +621,7 @@
         <footer class="bg-white border-t border-slate-200/80 py-8 mt-auto">
             <div class="max-w-5xl mx-auto px-4 text-center">
                 <img src="{{ asset('image/LOGO.jpeg') }}" alt="Logo" class="h-9 w-auto mx-auto mb-3 object-contain grayscale opacity-60">
-                <p class="text-slate-500 text-[10px] sm:text-xs font-medium">Â© 2026 Eka Bagus Karisma & Aditya Panji Pratama. Proyek Tugas Akhir S1 Pendidikan Teknik Informatika.</p>
+                <p class="text-slate-500 text-[10px] sm:text-xs font-medium">© 2026 Eka Bagus Karisma & Aditya Panji Pratama. Proyek Tugas Akhir S1 Pendidikan Teknik Informatika.</p>
             </div>
         </footer>
     </div>
@@ -647,7 +647,7 @@
                             <span class="text-[10px] font-black uppercase tracking-widest text-red-500 block">Bukti Pembayaran</span>
                             <h3 class="text-sm font-bold text-white mt-0.5" x-text="'Pesanan #' + paymentModal.orderCode"></h3>
                         </div>
-                        <button type="button" :disabled="submitting" @click="closePaymentModal()" class="w-8 h-8 rounded-xl bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center text-xs transition disabled:opacity-50">âœ•</button>
+                        <button type="button" :disabled="submitting" @click="closePaymentModal()" class="w-8 h-8 rounded-xl bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center text-xs transition disabled:opacity-50">✕</button>
                     </div>
 
                     <!-- Body Modal -->
@@ -676,10 +676,10 @@
                             <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center gap-3.5 text-xs">
                                 <img src="{{ asset('image/QRIS.jpeg') }}" alt="QRIS Sport Mania" class="w-16 h-16 rounded-xl object-contain bg-white border border-slate-200 p-1 shrink-0">
                                 <div class="space-y-1">
-                                    <p class="font-black text-slate-900 text-[11px] uppercase">QRIS KYOWACELL â€¢ SPORT MANIA</p>
+                                    <p class="font-black text-slate-900 text-[11px] uppercase">QRIS KYOWACELL • SPORT MANIA</p>
                                     <p class="text-[11px] text-slate-500 leading-snug">Scan QRIS sesuai nominal tagihan lalu unggah bukti bayar di bawah ini.</p>
                                     <a href="{{ asset('image/QRIS.jpeg') }}" target="_blank" rel="noopener" class="inline-block text-[11px] font-bold text-red-600 hover:underline">
-                                        Lihat / Simpan QRIS Penuh â†—
+                                        Lihat / Simpan QRIS Penuh ↗
                                     </a>
                                 </div>
                             </div>
@@ -703,7 +703,7 @@
                                        target="_blank"
                                        rel="noopener"
                                        class="text-[11px] font-bold text-red-600 hover:underline">
-                                        Buka Ukuran Penuh â†—
+                                        Buka Ukuran Penuh ↗
                                     </a>
                                 </div>
                                 <div class="rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 flex items-center justify-center max-h-60">
@@ -742,7 +742,7 @@
                                         </div>
                                         <p class="text-xs font-bold text-slate-700"
                                            x-text="paymentModal.fileName ? paymentModal.fileName : 'Klik untuk memilih foto struk / screenshot transfer'"></p>
-                                        <p class="text-[10px] text-slate-400 mt-1">Format JPG, PNG, WEBP â€¢ Maksimal 4 MB</p>
+                                        <p class="text-[10px] text-slate-400 mt-1">Format JPG, PNG, WEBP • Maksimal 4 MB</p>
                                     </button>
 
                                     <p x-show="paymentModal.fileError"
@@ -804,7 +804,7 @@
                                  :class="confirmModal.type === 'cancel'
                                      ? 'bg-rose-500/20 text-rose-400 border border-rose-500/30'
                                      : 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'">
-                                <span x-text="confirmModal.type === 'cancel' ? '!' : 'âœ“'"></span>
+                                <span x-text="confirmModal.type === 'cancel' ? '!' : '✓'"></span>
                             </div>
                             <div>
                                 <span class="text-[10px] font-black uppercase tracking-widest block"
@@ -813,7 +813,7 @@
                                 <h3 class="text-sm font-bold text-white mt-0.5" x-text="confirmModal.title"></h3>
                             </div>
                         </div>
-                        <button type="button" :disabled="submitting" @click="confirmModal = null" class="w-8 h-8 rounded-xl bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center text-xs transition disabled:opacity-50">âœ•</button>
+                        <button type="button" :disabled="submitting" @click="confirmModal = null" class="w-8 h-8 rounded-xl bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center text-xs transition disabled:opacity-50">✕</button>
                     </div>
 
                     <div class="p-6">
@@ -863,7 +863,7 @@
                             <span class="text-[10px] font-black uppercase tracking-widest text-red-500">Ulasan Produk</span>
                             <h3 class="text-sm font-bold text-white mt-0.5" x-text="reviewModal.product_name"></h3>
                         </div>
-                        <button type="button" :disabled="submitting" @click="reviewModal = null" class="w-8 h-8 rounded-xl bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center text-xs disabled:opacity-50">âœ•</button>
+                        <button type="button" :disabled="submitting" @click="reviewModal = null" class="w-8 h-8 rounded-xl bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center text-xs disabled:opacity-50">✕</button>
                     </div>
 
                     <form action="{{ route('customer.reviews.store') }}" method="POST" @submit="submitReviewForm($event)" class="p-6 space-y-4">
@@ -880,7 +880,7 @@
                                             @click="reviewModal.rating = star"
                                             class="text-2xl transition transform hover:scale-110 focus:outline-none"
                                             :class="star <= reviewModal.rating ? 'text-amber-400' : 'text-slate-200'">
-                                        â˜…
+                                        ★
                                     </button>
                                 </template>
                                 <span class="text-xs font-bold text-slate-600 ml-2" x-text="reviewModal.rating + ' / 5 Bintang'"></span>
@@ -920,7 +920,7 @@
                             <span class="text-red-600">SPORT</span><span class="text-gray-900">MANIA</span> DISTRO
                         </h1>
                         <p class="text-xs text-gray-600 mt-1">Official Sport Fashion & Apparel Store</p>
-                        <p class="text-xs text-gray-600">Malang, Jawa Timur â€¢ Telp/WA: 0822-3454-8092</p>
+                        <p class="text-xs text-gray-600">Malang, Jawa Timur • Telp/WA: 0822-3454-8092</p>
                     </div>
                     <div class="text-right">
                         <span class="inline-block bg-gray-900 text-white text-xs font-black uppercase tracking-widest px-3 py-1 rounded mb-2">
@@ -984,7 +984,7 @@
                     <div class="text-right bg-gray-100 px-5 py-3 rounded-xl border border-gray-300 space-y-1">
                         <template x-if="printOrder.subtotal > 0">
                             <p class="text-[11px] text-gray-600">
-                                Subtotal: <strong x-text="'Rp ' + Number(printOrder.subtotal).toLocaleString('id-ID')"></strong> â€¢
+                                Subtotal: <strong x-text="'Rp ' + Number(printOrder.subtotal).toLocaleString('id-ID')"></strong> •
                                 Ongkir: <strong x-text="printOrder.shipping_cost === 0 ? 'GRATIS' : 'Rp ' + Number(printOrder.shipping_cost).toLocaleString('id-ID')"></strong>
                             </p>
                         </template>
