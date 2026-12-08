@@ -1,2 +1,7 @@
 User-agent: *
-Disallow:
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /profile
+Disallow: /customer/checkout
+
+Sitemap: https://sportmaniadistro-production.up.railway.app/sitemap.xml
