@@ -99,7 +99,10 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     
     <style>
-        body { font-family: 'Inter', sans-serif; }
+        html, body { font-family: 'Inter', sans-serif; overflow-x: hidden; max-width: 100%; }
+        @keyframes sm-marquee { 0% { transform: translateX(0%); } 100% { transform: translateX(-50%); } }
+        .animate-sm-marquee { display: inline-flex; width: max-content; animation: sm-marquee 22s linear infinite; }
+        .animate-sm-marquee:hover { animation-play-state: paused; }
         [x-cloak] { display: none !important; }
         ::-webkit-scrollbar { width: 6px; }
         ::-webkit-scrollbar-track { background: #fafafa; }
@@ -287,7 +290,7 @@
     <div class="bg-gray-900 text-gray-300 text-[11px] py-2.5 px-4 font-medium tracking-wide border-b border-gray-800">
         <div class="max-w-7xl mx-auto flex justify-between items-center">
             <div class="flex items-center space-x-4">
-                <span class="inline-flex items-center gap-2 text-white">
+                <div class="overflow-hidden flex-1 min-w-0"><div class="animate-sm-marquee items-center gap-8 text-white whitespace-nowrap"><span class="inline-flex items-center gap-2">
                     <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span>
                     PROMO 2026: Gratis Ongkir Seluruh Jawa min. Belanja Rp 250rb!
                 </span>
@@ -312,7 +315,7 @@
                             onclick="if (window.history.length > 1 && document.referrer.includes(window.location.host)) { window.history.back(); } else { window.location.href = '{{ route('home') }}#katalog'; }"
                             class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gray-100 hover:bg-gray-900 text-gray-800 hover:text-white text-xs font-black transition active:scale-95"
                             title="Kembali">
-                        <span>←</span>
+                        <span>â†</span>
                         <span>Kembali</span>
                     </button>
 
@@ -345,15 +348,15 @@
                              x-transition:enter-start="opacity-0 translate-y-1 scale-95"
                              x-transition:enter-end="opacity-100 translate-y-0 scale-100"
                              class="absolute left-0 mt-1 w-52 bg-white rounded-xl shadow-xl py-2 z-50 border border-gray-100 divide-y divide-gray-50">
-                            <a href="{{ route('home', ['category' => 'pakaian']) }}#katalog" @click="openKategori = false" class="flex items-center px-4 py-2 text-xs font-bold text-gray-700 hover:bg-red-50 hover:text-red-600">👕 Pakaian Olahraga</a>
-                            <a href="{{ route('home', ['category' => 'sepatu']) }}#katalog" @click="openKategori = false" class="flex items-center px-4 py-2 text-xs font-bold text-gray-700 hover:bg-red-50 hover:text-red-600">👟 Sepatu Olahraga</a>
-                            <a href="{{ route('home', ['category' => 'tas']) }}#katalog" @click="openKategori = false" class="flex items-center px-4 py-2 text-xs font-bold text-gray-700 hover:bg-red-50 hover:text-red-600">🎒 Tas & Ransel</a>
-                            <a href="{{ route('home', ['category' => 'aksesoris']) }}#katalog" @click="openKategori = false" class="flex items-center px-4 py-2 text-xs font-bold text-gray-700 hover:bg-red-50 hover:text-red-600">🥊 Aksesoris</a>
+                            <a href="{{ route('home', ['category' => 'pakaian']) }}#katalog" @click="openKategori = false" class="flex items-center px-4 py-2 text-xs font-bold text-gray-700 hover:bg-red-50 hover:text-red-600">ðŸ‘• Pakaian Olahraga</a>
+                            <a href="{{ route('home', ['category' => 'sepatu']) }}#katalog" @click="openKategori = false" class="flex items-center px-4 py-2 text-xs font-bold text-gray-700 hover:bg-red-50 hover:text-red-600">ðŸ‘Ÿ Sepatu Olahraga</a>
+                            <a href="{{ route('home', ['category' => 'tas']) }}#katalog" @click="openKategori = false" class="flex items-center px-4 py-2 text-xs font-bold text-gray-700 hover:bg-red-50 hover:text-red-600">ðŸŽ’ Tas & Ransel</a>
+                            <a href="{{ route('home', ['category' => 'aksesoris']) }}#katalog" @click="openKategori = false" class="flex items-center px-4 py-2 text-xs font-bold text-gray-700 hover:bg-red-50 hover:text-red-600">ðŸ¥Š Aksesoris</a>
                         </div>
                     </div>
 
                     <a href="{{ route('home', ['category' => 'promo']) }}#katalog" class="text-red-600 hover:text-red-700 font-black text-xs uppercase tracking-wider transition flex items-center gap-1.5 px-3 py-1.5 bg-red-50 rounded-full border border-red-200 animate-pulse">
-                        🔥 PROMO SPESIAL
+                        ðŸ”¥ PROMO SPESIAL
                     </a>
                 </div>
 
@@ -463,7 +466,7 @@
                         <button type="button"
                                 x-show="searchQuery.length > 0"
                                 @click="searchQuery = ''; $refs.mobileSearchInput.focus()"
-                                class="absolute right-2.5 top-2.5 text-gray-400 hover:text-gray-700 text-xs font-bold">✕</button>
+                                class="absolute right-2.5 top-2.5 text-gray-400 hover:text-gray-700 text-xs font-bold">âœ•</button>
                     </div>
                     <button type="submit"
                             class="bg-red-600 hover:bg-red-700 text-white px-4 py-2.5 rounded-xl font-black text-xs uppercase tracking-wider shrink-0 flex items-center gap-1.5 shadow-sm active:scale-95 transition">
@@ -480,11 +483,11 @@
                     <div class="flex flex-wrap gap-2">
                         <a href="{{ route('home') }}" class="text-[11px] font-bold px-3 py-2 rounded-lg bg-gray-100 text-gray-700 hover:bg-red-50 hover:text-red-600">Beranda</a>
                         <a href="{{ route('home') }}#katalog" class="text-[11px] font-bold px-3 py-2 rounded-lg bg-gray-100 text-gray-700 hover:bg-red-50 hover:text-red-600">Katalog</a>
-                        <a href="{{ route('home', ['category' => 'pakaian']) }}#katalog" class="text-[11px] font-bold px-3 py-2 rounded-lg bg-gray-100 text-gray-700 hover:bg-red-50 hover:text-red-600">👕 Pakaian</a>
-                        <a href="{{ route('home', ['category' => 'sepatu']) }}#katalog" class="text-[11px] font-bold px-3 py-2 rounded-lg bg-gray-100 text-gray-700 hover:bg-red-50 hover:text-red-600">👟 Sepatu</a>
-                        <a href="{{ route('home', ['category' => 'tas']) }}#katalog" class="text-[11px] font-bold px-3 py-2 rounded-lg bg-gray-100 text-gray-700 hover:bg-red-50 hover:text-red-600">🎒 Tas</a>
-                        <a href="{{ route('home', ['category' => 'aksesoris']) }}#katalog" class="text-[11px] font-bold px-3 py-2 rounded-lg bg-gray-100 text-gray-700 hover:bg-red-50 hover:text-red-600">🥊 Aksesoris</a>
-                        <a href="{{ route('home', ['category' => 'promo']) }}#katalog" class="text-[11px] font-black px-3 py-2 rounded-lg bg-red-600 text-white">🔥 Promo Spesial</a>
+                        <a href="{{ route('home', ['category' => 'pakaian']) }}#katalog" class="text-[11px] font-bold px-3 py-2 rounded-lg bg-gray-100 text-gray-700 hover:bg-red-50 hover:text-red-600">ðŸ‘• Pakaian</a>
+                        <a href="{{ route('home', ['category' => 'sepatu']) }}#katalog" class="text-[11px] font-bold px-3 py-2 rounded-lg bg-gray-100 text-gray-700 hover:bg-red-50 hover:text-red-600">ðŸ‘Ÿ Sepatu</a>
+                        <a href="{{ route('home', ['category' => 'tas']) }}#katalog" class="text-[11px] font-bold px-3 py-2 rounded-lg bg-gray-100 text-gray-700 hover:bg-red-50 hover:text-red-600">ðŸŽ’ Tas</a>
+                        <a href="{{ route('home', ['category' => 'aksesoris']) }}#katalog" class="text-[11px] font-bold px-3 py-2 rounded-lg bg-gray-100 text-gray-700 hover:bg-red-50 hover:text-red-600">ðŸ¥Š Aksesoris</a>
+                        <a href="{{ route('home', ['category' => 'promo']) }}#katalog" class="text-[11px] font-black px-3 py-2 rounded-lg bg-red-600 text-white">ðŸ”¥ Promo Spesial</a>
                     </div>
                 </div>
 
@@ -559,7 +562,7 @@
                         </span>
                     @elseif($produk->discount_price)
                         <span class="absolute top-6 left-6 z-20 bg-red-600 text-white text-[10px] font-black px-3.5 py-1.5 rounded-xl uppercase tracking-wider shadow-lg animate-pulse pointer-events-none">
-                            ⚡ SALE
+                            âš¡ SALE
                         </span>
                     @endif
 
@@ -568,7 +571,7 @@
                          class="absolute top-6 right-6 z-20 flex items-center gap-1.5 bg-gray-900/80 backdrop-blur-md text-white text-[10px] font-bold px-3 py-1.5 rounded-xl shadow pointer-events-none">
                         <span x-show="currentMedia.type === 'video'" class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
                         <span x-text="currentMedia.label"></span>
-                        <span class="text-gray-400">•</span>
+                        <span class="text-gray-400">â€¢</span>
                         <span x-text="(activeMediaIndex + 1) + '/' + mediaItems.length"></span>
                     </div>
 
@@ -647,7 +650,7 @@
                                     <div class="w-full h-full rounded-lg overflow-hidden bg-gray-900 relative">
                                         <video :src="item.url + '#t=0.5'" muted preload="metadata" class="w-full h-full object-cover opacity-80"></video>
                                         <span class="absolute inset-0 flex items-center justify-center bg-black/30">
-                                            <span class="w-6 h-6 rounded-full bg-red-600 text-white flex items-center justify-center shadow text-[10px]">▶</span>
+                                            <span class="w-6 h-6 rounded-full bg-red-600 text-white flex items-center justify-center shadow text-[10px]">â–¶</span>
                                         </span>
                                     </div>
                                 </template>
@@ -736,7 +739,7 @@
                                     <p class="text-xs font-bold uppercase tracking-wider" x-text="(v.size || 'All Size') + ' | ' + (v.color || '-')"></p>
                                     <p class="text-[10px] mt-0.5" :class="selectedVariantIndex === idx ? 'text-gray-300' : (Number(v.stock) == 0 ? 'text-red-500 font-bold' : 'text-gray-400')" x-text="Number(v.stock) == 0 ? 'Stok Habis' : 'Stok: ' + v.stock"></p>
                                 </div>
-                                <span x-show="selectedVariantIndex === idx" class="text-white font-black text-xs">✓</span>
+                                <span x-show="selectedVariantIndex === idx" class="text-white font-black text-xs">âœ“</span>
                             </button>
                         </template>
                     </div>
@@ -843,7 +846,7 @@
                                             @click="selectedRatingFilter = (selectedRatingFilter === {{ $star }} ? 'all' : {{ $star }})"
                                             class="w-full flex items-center gap-2.5 text-left group">
                                         <span class="text-[11px] font-bold text-gray-600 w-7 shrink-0 flex items-center gap-0.5 group-hover:text-red-600">
-                                            {{ $star }} <span class="text-amber-400">★</span>
+                                            {{ $star }} <span class="text-amber-400">â˜…</span>
                                         </span>
                                         <div class="flex-1 h-2 bg-gray-200 rounded-full overflow-hidden">
                                             <div class="h-full bg-amber-400 rounded-full transition-all duration-500" style="width: {{ $percentStar }}%"></div>
@@ -868,7 +871,7 @@
                                             @click="selectedRatingFilter = {{ $star }}"
                                             :class="selectedRatingFilter === {{ $star }} ? 'bg-gray-900 text-white border-gray-900' : 'bg-white text-gray-600 border-gray-200 hover:border-gray-900'"
                                             class="px-3 py-1.5 rounded-xl border text-[11px] font-bold transition">
-                                        {{ $star }} ★ ({{ $ratingCounts[$star] }})
+                                        {{ $star }} â˜… ({{ $ratingCounts[$star] }})
                                     </button>
                                 @endforeach
                             </div>
@@ -893,11 +896,11 @@
                                                 <div class="flex flex-wrap items-center gap-1.5">
                                                     <h4 class="text-xs font-bold text-gray-900">{{ $reviewerName }}</h4>
                                                     <span class="inline-flex items-center gap-1 bg-emerald-50 text-emerald-700 border border-emerald-200/80 text-[9px] font-black uppercase px-2 py-0.5 rounded-md">
-                                                        ✓ Pembeli Terverifikasi
+                                                        âœ“ Pembeli Terverifikasi
                                                     </span>
                                                 </div>
                                                 <span class="text-[10px] text-gray-400 font-medium block mt-0.5">
-                                                    {{ optional($review->created_at)->format('d M Y • H:i') ?? 'Baru saja' }}
+                                                    {{ optional($review->created_at)->format('d M Y â€¢ H:i') ?? 'Baru saja' }}
                                                 </span>
                                             </div>
                                         </div>
@@ -973,7 +976,7 @@
                         @else
                             <p class="font-black text-gray-900 text-sm">Rp {{ number_format($rel->price, 0, ',', '.') }}</p>
                         @endif
-                        <span class="w-7 h-7 rounded-full bg-red-50 text-red-600 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">↗</span>
+                        <span class="w-7 h-7 rounded-full bg-red-50 text-red-600 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">â†—</span>
                     </div>
                 </a>
                 @endforeach
@@ -986,7 +989,7 @@
     <footer class="bg-white border-t border-gray-200 py-10 mt-auto">
         <div class="max-w-7xl mx-auto px-4 text-center">
             <img src="{{ asset('image/LOGO.jpeg') }}" alt="Logo" class="h-10 w-auto mx-auto mb-4 object-contain grayscale opacity-60">
-            <p class="text-gray-500 text-[10px] sm:text-xs font-medium">© 2026 Eka Bagus Karisma & Aditya Panji Pratama. Proyek Tugas Akhir S1 Pendidikan Teknik Informatika.</p>
+            <p class="text-gray-500 text-[10px] sm:text-xs font-medium">Â© 2026 Eka Bagus Karisma & Aditya Panji Pratama. Proyek Tugas Akhir S1 Pendidikan Teknik Informatika.</p>
         </div>
     </footer>
 
@@ -1003,9 +1006,9 @@
             <div class="bg-gray-900 text-white px-6 py-4 flex items-center justify-between">
                 <div>
                     <h3 class="text-sm font-black uppercase tracking-wider">Panduan Ukuran Standar</h3>
-                    <p class="text-[11px] text-gray-400">Toleransi jahitan ± 1–2 cm</p>
+                    <p class="text-[11px] text-gray-400">Toleransi jahitan Â± 1â€“2 cm</p>
                 </div>
-                <button type="button" @click="sizeGuideOpen = false" class="w-8 h-8 rounded-xl bg-gray-800 hover:bg-red-600 text-gray-300 hover:text-white flex items-center justify-center transition">✕</button>
+                <button type="button" @click="sizeGuideOpen = false" class="w-8 h-8 rounded-xl bg-gray-800 hover:bg-red-600 text-gray-300 hover:text-white flex items-center justify-center transition">âœ•</button>
             </div>
             <div class="p-6">
                 <table class="w-full text-left border-collapse text-xs">

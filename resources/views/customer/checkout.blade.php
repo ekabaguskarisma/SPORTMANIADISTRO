@@ -82,7 +82,7 @@
          x-transition:leave-end="opacity-0" x-cloak>
         <div class="flex items-center gap-3 p-4 rounded-2xl shadow-xl border text-xs font-bold pointer-events-auto"
              :class="toast.type === 'success' ? 'bg-green-50 border-green-200 text-green-800' : 'bg-red-50 border-red-200 text-red-800'">
-            <span class="text-base" x-text="toast.type === 'success' ? '✅' : '⚠️'"></span>
+            <span class="text-base" x-text="toast.type === 'success' ? 'âœ…' : 'âš ï¸'"></span>
             <p class="flex-1" x-text="toast.message"></p>
         </div>
     </div>
@@ -105,7 +105,7 @@
                     </a>
                 @endif
                 <a href="{{ route('customer.cart') }}" class="text-xs font-bold uppercase tracking-wider text-gray-700 hover:text-red-600 transition flex items-center gap-1.5 px-3 py-2 rounded-lg bg-gray-100">
-                    ← Kembali ke Keranjang
+                    â† Kembali ke Keranjang
                 </a>
             </div>
         </div>
@@ -134,7 +134,7 @@
                         <div>
                             <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Nomor WhatsApp / HP</label>
                             <input type="text" x-model="form.phone" placeholder="Contoh: 08123456789" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-red-600">
-                            <span class="text-[10px] text-gray-400 mt-1 block">Masukkan 8–20 digit angka aktif WhatsApp (boleh diawali +62).</span>
+                            <span class="text-[10px] text-gray-400 mt-1 block">Masukkan 8â€“20 digit angka aktif WhatsApp (boleh diawali +62).</span>
                         </div>
                     </div>
                     <div>
@@ -193,7 +193,7 @@
                                         @click="useCurrentLocation()"
                                         :disabled="isLocating"
                                         class="text-[11px] font-black bg-gray-900 hover:bg-red-600 disabled:bg-gray-400 text-white px-3 py-1.5 rounded-xl transition cursor-pointer">
-                                    <span x-show="!isLocating">📍 Gunakan Lokasi Saya (GPS)</span>
+                                    <span x-show="!isLocating">ðŸ“ Gunakan Lokasi Saya (GPS)</span>
                                     <span x-show="isLocating" x-cloak>Mendeteksi GPS...</span>
                                 </button>
                             </div>
@@ -208,7 +208,7 @@
                                     Jarak dari Store: <span class="text-red-600" x-text="distanceKm + ' km'"></span>
                                 </span>
                                 <span x-show="isWithinFreeRadius" x-cloak class="bg-emerald-100 text-emerald-700 font-black px-2.5 py-0.5 rounded-md">
-                                    ✓ GRATIS ONGKIR MALANG KOTA
+                                    âœ“ GRATIS ONGKIR MALANG KOTA
                                 </span>
                                 <span x-show="distanceKm !== null && !isWithinFreeRadius" x-cloak class="bg-amber-100 text-amber-800 font-bold px-2.5 py-0.5 rounded-md">
                                     Di Luar Radius Gratis Ongkir
@@ -263,25 +263,20 @@
                         </label>
                     </div>
 
-                    <!-- Informasi Rekening Transfer -->
-                    <div x-show="form.paymentMethod === 'transfer'" x-transition class="bg-gray-50 p-4 rounded-2xl border border-gray-200 space-y-2.5 text-xs">
-                        <p class="font-bold text-gray-800">Rekening Resmi Sport Mania Distro:</p>
-                        <div class="flex items-center justify-between bg-white px-3.5 py-2.5 rounded-xl border border-gray-200">
-                            <p class="text-gray-700"><strong>BCA:</strong> 1234567890 a.n. Sport Mania Distro</p>
-                            <button type="button" @click="copyRekening('1234567890')" class="text-[10px] font-black uppercase bg-gray-900 hover:bg-red-600 text-white px-2.5 py-1 rounded-lg transition">Salin</button>
+                    <!-- Informasi Transfer Bank -->
+                    <div x-show="form.paymentMethod === 'transfer'" x-transition class="bg-gray-50 p-4 rounded-2xl border border-gray-200 space-y-2 text-xs">
+                        <p class="font-bold text-gray-800">Pembayaran via Transfer Bank:</p>
+                        <div class="bg-white px-3.5 py-3 rounded-xl border border-gray-200 text-gray-600 leading-relaxed">
+                            Nomor rekening resmi <strong>Sport Mania Distro</strong> akan diinformasikan oleh Admin setelah pesanan dibuat (atau konfirmasi langsung via WhatsApp CS).
                         </div>
-                        <div class="flex items-center justify-between bg-white px-3.5 py-2.5 rounded-xl border border-gray-200">
-                            <p class="text-gray-700"><strong>Mandiri:</strong> 1440012345678 a.n. Sport Mania Distro</p>
-                            <button type="button" @click="copyRekening('1440012345678')" class="text-[10px] font-black uppercase bg-gray-900 hover:bg-red-600 text-white px-2.5 py-1 rounded-lg transition">Salin</button>
-                        </div>
-                        <p class="text-[10px] text-gray-500 pt-0.5">Transfer sesuai nominal tagihan, lalu unggah bukti bayar di bawah ini (atau menyusul di halaman <strong>Riwayat Pesanan Saya</strong>).</p>
+                        <p class="text-[10px] text-gray-500 pt-0.5">Setelah melakukan transfer sesuai nominal tagihan, unggah bukti bayar di bawah ini atau melalui halaman <strong>Riwayat Pesanan Saya</strong>.</p>
                     </div>
 
                     <!-- Informasi Detail QRIS -->
                     <div x-show="form.paymentMethod === 'qris'" x-transition class="bg-gray-50 p-5 sm:p-6 rounded-2xl border border-gray-200 text-center space-y-3">
                         <div class="flex items-center justify-center gap-2">
                             <span class="bg-red-600 text-white text-[10px] font-black px-2 py-0.5 rounded uppercase tracking-wider">QRIS</span>
-                            <p class="text-xs font-bold text-gray-800">KYOWACELL • SPORT MANIA DISTRO</p>
+                            <p class="text-xs font-bold text-gray-800">KYOWACELL â€¢ SPORT MANIA DISTRO</p>
                         </div>
 
                         <div @click="qrisZoom = true"
@@ -291,7 +286,7 @@
                                  alt="QRIS Sport Mania Distro"
                                  class="w-full h-auto object-contain rounded-xl">
                             <span class="mt-2 inline-block text-[10px] font-bold text-gray-500 group-hover:text-red-600 transition">
-                                🔍 Klik gambar untuk perbesar
+                                ðŸ” Klik gambar untuk perbesar
                             </span>
                         </div>
 
@@ -304,7 +299,7 @@
                             <a href="{{ asset('image/QRIS.jpeg') }}"
                                download="QRIS-SportManiaDistro.jpeg"
                                class="text-[11px] font-bold text-red-600 hover:text-white bg-red-50 hover:bg-red-600 px-3 py-1.5 rounded-xl border border-red-200 transition">
-                                ↓ Simpan QRIS
+                                â†“ Simpan QRIS
                             </a>
                         </div>
 
@@ -336,7 +331,7 @@
                         <template x-if="proofPreview">
                             <div class="mt-2 p-3 bg-gray-50 rounded-2xl border border-gray-200 inline-block">
                                 <img :src="proofPreview" alt="Preview Bukti Bayar" class="max-h-48 w-auto object-contain rounded-xl">
-                                <p class="text-[10px] text-emerald-600 font-bold mt-1.5">✓ Bukti pembayaran siap dikirim ke Admin</p>
+                                <p class="text-[10px] text-emerald-600 font-bold mt-1.5">âœ“ Bukti pembayaran siap dikirim ke Admin</p>
                             </div>
                         </template>
                     </div>
@@ -370,7 +365,7 @@
                                             <span class="font-black text-gray-900 shrink-0" x-text="item.qty + 'x'"></span>
                                             <span class="text-gray-800 font-semibold truncate" x-text="item.name"></span>
                                         </div>
-                                        <p class="text-[10px] text-gray-400 font-medium" x-text="(item.size || 'All Size') + ' • ' + (item.color || '-')"></p>
+                                        <p class="text-[10px] text-gray-400 font-medium" x-text="(item.size || 'All Size') + ' â€¢ ' + (item.color || '-')"></p>
                                     </div>
                                 </div>
                                 <span class="font-bold text-gray-900 shrink-0" x-text="'Rp ' + Number(item.price * item.qty).toLocaleString('id-ID')"></span>
@@ -379,14 +374,14 @@
 
                         <div x-show="cartItems.length === 0" class="text-center py-6 space-y-3">
                             <p class="text-xs text-gray-400 font-medium">Tidak ada produk di keranjang.</p>
-                            <a href="{{ route('home') }}#katalog" class="inline-block text-[11px] font-bold text-red-600 hover:underline">← Pilih Produk di Katalog</a>
+                            <a href="{{ route('home') }}#katalog" class="inline-block text-[11px] font-bold text-red-600 hover:underline">â† Pilih Produk di Katalog</a>
                         </div>
                     </div>
 
                     <!-- INPUT KODE VOUCHER PROMO -->
                     <div class="border-t border-gray-100 pt-4 space-y-2">
                         <label class="block text-[11px] font-black uppercase tracking-wider text-gray-700">
-                            🎟️ Kode Promo / Voucher
+                            ðŸŽŸï¸ Kode Promo / Voucher
                         </label>
                         <div class="flex gap-2">
                             <input type="text"
@@ -413,7 +408,7 @@
                         </div>
 
                         <p x-show="voucherMessage" x-cloak class="text-[11px] font-bold text-emerald-600 flex items-center gap-1">
-                            <span>✓</span> <span x-text="voucherMessage"></span>
+                            <span>âœ“</span> <span x-text="voucherMessage"></span>
                         </p>
                         <p x-show="voucherError" x-cloak class="text-[11px] font-bold text-red-600 flex items-center gap-1">
                             <span>!</span> <span x-text="voucherError"></span>
@@ -455,7 +450,7 @@
                             @click="processCheckout()" 
                             :disabled="isLoading || cartItems.length === 0"
                             class="w-full bg-green-600 hover:bg-green-700 disabled:bg-gray-400 disabled:cursor-not-allowed text-white py-4 rounded-xl font-bold text-xs uppercase tracking-widest transition shadow-lg shadow-green-600/20 flex items-center justify-center gap-2 cursor-pointer">
-                        <span x-show="!isLoading">Konfirmasi Pesanan via WhatsApp →</span>
+                        <span x-show="!isLoading">Konfirmasi Pesanan via WhatsApp â†’</span>
                         <span x-show="isLoading" class="flex items-center gap-2" x-cloak>
                             <svg class="animate-spin -ml-1 mr-3 h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                                 <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
@@ -484,7 +479,7 @@
                     <span class="text-[10px] font-black uppercase tracking-widest text-red-500 block">Scan QRIS Pembayaran</span>
                     <p class="text-xs font-bold mt-0.5" x-text="'Total: Rp ' + Number(total).toLocaleString('id-ID')"></p>
                 </div>
-                <button type="button" @click="qrisZoom = false" class="w-8 h-8 rounded-xl bg-gray-800 hover:bg-red-600 text-gray-300 hover:text-white flex items-center justify-center text-xs transition">✕</button>
+                <button type="button" @click="qrisZoom = false" class="w-8 h-8 rounded-xl bg-gray-800 hover:bg-red-600 text-gray-300 hover:text-white flex items-center justify-center text-xs transition">âœ•</button>
             </div>
             <div class="p-4 bg-gray-100 flex items-center justify-center max-h-[75vh] overflow-auto">
                 <img src="{{ asset('image/QRIS.jpeg') }}" alt="QRIS Full" class="max-h-[70vh] w-auto object-contain rounded-xl shadow">
@@ -493,7 +488,7 @@
                 <a href="{{ asset('image/QRIS.jpeg') }}"
                    download="QRIS-SportManiaDistro.jpeg"
                    class="text-xs font-bold text-red-600 hover:underline">
-                    ↓ Download Gambar QRIS
+                    â†“ Download Gambar QRIS
                 </a>
                 <button type="button"
                         @click="qrisZoom = false"
@@ -518,11 +513,11 @@
                     @click="orderSuccess.show = false"
                     title="Tutup"
                     class="absolute top-4 right-4 w-8 h-8 rounded-full bg-gray-100 hover:bg-red-50 text-gray-500 hover:text-red-600 flex items-center justify-center text-sm font-black transition">
-                ✕
+                âœ•
             </button>
 
             <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto text-3xl font-black">
-                ✓
+                âœ“
             </div>
             <div class="space-y-1.5">
                 <span class="inline-block bg-gray-900 text-white text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full" x-text="'ORDER #' + orderSuccess.orderNumber"></span>
@@ -530,14 +525,14 @@
                 <p class="text-xs text-gray-500 leading-relaxed">
                     Total tagihan sebesar <strong class="text-gray-900" x-text="orderSuccess.totalFormatted"></strong> telah tercatat.
                     <span x-show="orderSuccess.popupBlocked" class="block mt-1 text-amber-600 font-semibold">
-                        Browser menahan tab WhatsApp otomatis—silakan klik tombol hijau di bawah untuk mengirim detail pesanan ke Admin.
+                        Browser menahan tab WhatsApp otomatisâ€”silakan klik tombol hijau di bawah untuk mengirim detail pesanan ke Admin.
                     </span>
                 </p>
             </div>
             <div class="space-y-2.5 pt-2">
                 <a :href="orderSuccess.waUrl" target="_blank"
                    class="w-full bg-green-600 hover:bg-green-700 text-white py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest transition shadow-lg shadow-green-600/20 flex items-center justify-center gap-2">
-                    Kirim Konfirmasi ke WhatsApp Admin →
+                    Kirim Konfirmasi ke WhatsApp Admin â†’
                 </a>
                 <a href="{{ route('customer.orders') }}"
                    class="w-full bg-gray-100 hover:bg-gray-200 text-gray-800 py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest transition block">
@@ -556,7 +551,7 @@
     <footer class="bg-white border-t border-gray-200 py-10 mt-auto">
         <div class="max-w-7xl mx-auto px-4 text-center">
             <img src="{{ asset('image/LOGO.jpeg') }}" alt="Logo" class="h-10 w-auto mx-auto mb-4 object-contain grayscale opacity-60">
-            <p class="text-gray-500 text-[10px] sm:text-xs font-medium">© 2026 Eka Bagus Karisma & Aditya Panji Pratama. Proyek Tugas Akhir S1 Pendidikan Teknik Informatika.</p>
+            <p class="text-gray-500 text-[10px] sm:text-xs font-medium">Â© 2026 Eka Bagus Karisma & Aditya Panji Pratama. Proyek Tugas Akhir S1 Pendidikan Teknik Informatika.</p>
         </div>
     </footer>
 </body>
