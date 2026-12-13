@@ -1095,29 +1095,37 @@ document.addEventListener("DOMContentLoaded", function () {
     const nav = document.querySelector("nav[data-fixed-navbar]");
     if (!nav) return;
 
-    // Cari top bar promo hitam jika berada tepat sebelum <nav>
-    const prevEl = nav.previousElementSibling;
-    const hasTopBar = prevEl && prevEl.tagName !== "SCRIPT" && prevEl.offsetHeight > 0 && prevEl.offsetHeight < 70;
+    // Ambil elemen spacer yang dibuat sebelumnya jika ada
+    let spacer = nav.previousElementSibling;
+    if (!spacer || !spacer.hasAttribute("aria-hidden")) {
+        spacer = document.createElement("div");
+        spacer.setAttribute("aria-hidden", "true");
+    }
 
-    // Buat spacer khusus setinggi <nav> tepat di bawah top bar (atau di atas nav)
-    const spacer = document.createElement("div");
-    spacer.setAttribute("aria-hidden", "true");
-    nav.parentNode.insertBefore(spacer, nav);
+    // Ambil top bar hitam promo tepat sebelum spacer/nav
+    const topBar = spacer.parentNode ? spacer.previousElementSibling : nav.previousElementSibling;
+    const hasTopBar = topBar && topBar.tagName !== "SCRIPT" && topBar.offsetHeight > 0 && topBar.offsetHeight < 70;
 
-    const updateLayout = () => {
-        spacer.style.height = nav.offsetHeight + "px";
-        if (hasTopBar) {
-            const rect = prevEl.getBoundingClientRect();
-            const visibleTopBarHeight = Math.max(0, rect.bottom);
-            nav.style.setProperty("top", visibleTopBarHeight + "px", "important");
-        } else {
-            nav.style.setProperty("top", "0px", "important");
-        }
+    if (hasTopBar) {
+        topBar.style.setProperty("position", "fixed", "important");
+        topBar.style.setProperty("top", "0px", "important");
+        topBar.style.setProperty("left", "0px", "important");
+        topBar.style.setProperty("right", "0px", "important");
+        topBar.style.setProperty("width", "100%", "important");
+        topBar.style.setProperty("z-index", "10000", "important");
+        topBar.parentNode.insertBefore(spacer, topBar);
+    } else if (!spacer.parentNode) {
+        nav.parentNode.insertBefore(spacer, nav);
+    }
+
+    const updateHeaderStack = () => {
+        const topBarHeight = hasTopBar ? topBar.offsetHeight : 0;
+        nav.style.setProperty("top", topBarHeight + "px", "important");
+        spacer.style.height = (topBarHeight + nav.offsetHeight) + "px";
     };
 
-    updateLayout();
-    window.addEventListener("scroll", updateLayout, { passive: true });
-    window.addEventListener("resize", updateLayout);
+    updateHeaderStack();
+    window.addEventListener("resize", updateHeaderStack);
 });
 </script>
 </body>
