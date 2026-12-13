@@ -181,14 +181,12 @@ document.addEventListener("DOMContentLoaded", function () {
     const nav = document.querySelector("nav[data-fixed-navbar]");
     if (!nav) return;
 
-    // Ambil elemen spacer yang dibuat sebelumnya jika ada
     let spacer = nav.previousElementSibling;
     if (!spacer || !spacer.hasAttribute("aria-hidden")) {
         spacer = document.createElement("div");
         spacer.setAttribute("aria-hidden", "true");
     }
 
-    // Ambil top bar hitam promo tepat sebelum spacer/nav
     const topBar = spacer.parentNode ? spacer.previousElementSibling : nav.previousElementSibling;
     const hasTopBar = topBar && topBar.tagName !== "SCRIPT" && topBar.offsetHeight > 0 && topBar.offsetHeight < 70;
 
