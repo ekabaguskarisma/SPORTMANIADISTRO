@@ -7,7 +7,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-[#FAFAFA] text-gray-900 antialiased min-h-screen flex flex-col justify-between">
-    <nav class="bg-white border-b border-gray-100 py-4 px-4">
+    <nav class="sticky top-0 z-50 bg-white border-b border-gray-100 py-4 px-4">
         <div class="max-w-4xl mx-auto flex justify-between items-center">
             <a href="{{ route('home') }}" class="text-xl font-black tracking-tighter uppercase italic">
                 <span class="text-red-600">SPORT</span><span class="text-gray-900">MANIA</span>

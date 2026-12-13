@@ -1,5 +1,5 @@
 <section class="bg-white rounded-3xl p-6 sm:p-8 border border-gray-100 shadow-sm">
-    <header class="border-b border-gray-100 pb-4 mb-6">
+    <header class="sticky top-0 z-50 border-b border-gray-100 pb-4 mb-6">
         <h2 class="text-xl font-black text-gray-900 uppercase tracking-tight">
             {{ __('Informasi Profil & Pengaturan Akun') }}
         </h2>

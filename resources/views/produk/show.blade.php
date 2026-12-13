@@ -530,7 +530,7 @@
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex-grow w-full">
         
         <!-- Breadcrumbs -->
-        <nav class="flex text-xs text-gray-500 font-medium mb-8 overflow-x-auto whitespace-nowrap hide-scrollbar">
+        <nav class="sticky top-0 z-50 flex text-xs text-gray-500 font-medium mb-8 overflow-x-auto whitespace-nowrap hide-scrollbar">
             <ol class="inline-flex items-center space-x-2">
                 <li><a href="{{ route('home') }}" class="hover:text-red-600 transition">Beranda</a></li>
                 <li><span class="mx-1.5 text-gray-300">/</span></li>

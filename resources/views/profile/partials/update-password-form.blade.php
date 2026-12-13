@@ -1,5 +1,5 @@
 <section>
-    <header class="border-b border-gray-100 pb-4">
+    <header class="sticky top-0 z-50 border-b border-gray-100 pb-4">
         <h2 class="text-sm font-black uppercase tracking-wider text-gray-900">
             Perbarui Kata Sandi
         </h2>
