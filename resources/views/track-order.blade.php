@@ -14,7 +14,7 @@
 <body class="track-order-page bg-[#FAFAFA] text-gray-900 min-h-screen flex flex-col justify-between">
 
     <!-- Header -->
-    <nav class="bg-white border-b border-gray-100 sticky top-0 z-30">
+    <nav class="bg-white border-b border-gray-100 sticky top-0 z-30" style="position: -webkit-sticky; position: sticky; top: 0; z-index: 40;">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
             <a href="{{ route('home') }}" class="flex items-center gap-2.5">
                 <img src="{{ asset('image/LOGO.jpeg') }}" alt="Logo" class="h-7 w-auto rounded">

@@ -88,7 +88,7 @@
     </div>
 
     <!-- Top Navbar -->
-    <nav class="bg-white/95 backdrop-blur-md border-b border-gray-100 sticky top-0 z-40">
+    <nav class="bg-white/95 backdrop-blur-md border-b border-gray-100 sticky top-0 z-40" style="position: -webkit-sticky; position: sticky; top: 0; z-index: 40;">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex justify-between items-center gap-3">
             <a href="{{ route('home') }}" class="min-w-0 flex items-center gap-2 sm:gap-2.5 hover:opacity-80 transition group">
                 <div class="shrink-0 w-9 h-9 p-1 rounded-xl bg-gray-900 border border-gray-800 shadow-inner flex items-center justify-center">

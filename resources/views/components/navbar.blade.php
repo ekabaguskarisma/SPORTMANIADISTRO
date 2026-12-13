@@ -1,5 +1,5 @@
 <nav x-data="{ mobileMenuOpen: false, mobileSearchOpen: false, openKategori: false, searchQuery: '{{ request('search') }}' }"
-     class="bg-white/95 backdrop-blur-md border-b border-gray-100 sticky top-0 z-40">
+     class="bg-white/95 backdrop-blur-md border-b border-gray-100 sticky top-0 z-40" style="position: -webkit-sticky; position: sticky; top: 0; z-index: 40;">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between items-center h-16 sm:h-20 gap-2">
 

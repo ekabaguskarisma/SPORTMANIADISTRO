@@ -69,7 +69,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <!-- Breadcrumb / Navigasi Kecil -->
-        <nav class="sticky top-0 z-50 text-xs text-gray-500 mb-6 font-medium">
+        <nav class="sticky top-0 z-50 text-xs text-gray-500 mb-6 font-medium" style="position: -webkit-sticky; position: sticky; top: 0; z-index: 40;">
             <a href="{{ url('/') }}" class="hover:underline">Beranda</a> / 
             <a href="{{ url('/') }}#katalog" class="hover:underline">Katalog</a> / 
             <span class="text-gray-900 font-bold">{{ $produk->name }}</span>

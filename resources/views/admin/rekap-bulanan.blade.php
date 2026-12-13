@@ -41,7 +41,7 @@
                 </a>
             </div>
 
-            <nav class="sticky top-0 z-50 flex-1 overflow-y-auto py-6 px-4 space-y-2">
+            <nav class="sticky top-0 z-50 flex-1 overflow-y-auto py-6 px-4 space-y-2" style="position: -webkit-sticky; position: sticky; top: 0; z-index: 40;">
                 <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-xl text-gray-400 hover:text-white hover:bg-gray-800 transition">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
                     Dashboard
@@ -78,7 +78,7 @@
                 <span class="text-xl font-black uppercase italic"><span class="text-red-500">SPORT</span>MANIA</span>
                 <button @click="sidebarOpen = false" class="text-gray-400 hover:text-white">✕</button>
             </div>
-            <nav class="sticky top-0 z-50 flex-1 overflow-y-auto py-6 px-4 space-y-2">
+            <nav class="sticky top-0 z-50 flex-1 overflow-y-auto py-6 px-4 space-y-2" style="position: -webkit-sticky; position: sticky; top: 0; z-index: 40;">
                 <a href="{{ route('admin.dashboard') }}" class="block px-4 py-3 text-sm font-medium rounded-xl text-gray-400 hover:text-white hover:bg-gray-800">Dashboard</a>
                 <a href="{{ route('admin.products.index') }}" class="block px-4 py-3 text-sm font-medium rounded-xl text-gray-400 hover:text-white hover:bg-gray-800">Produk</a>
                 <a href="{{ route('admin.orders.index') }}" class="block px-4 py-3 text-sm font-medium rounded-xl text-gray-400 hover:text-white hover:bg-gray-800">Pesanan</a>

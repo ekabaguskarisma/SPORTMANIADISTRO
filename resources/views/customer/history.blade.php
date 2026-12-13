@@ -39,7 +39,7 @@
     <!-- ========================================== -->
     <!-- NAVBAR -->
     <!-- ========================================== -->
-    <nav class="bg-white/95 backdrop-blur-md border-b border-gray-100 sticky top-0 z-40 transition-all duration-300">
+    <nav class="bg-white/95 backdrop-blur-md border-b border-gray-100 sticky top-0 z-40 transition-all duration-300" style="position: -webkit-sticky; position: sticky; top: 0; z-index: 40;">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-20">
                 <!-- Logo & Brand Name -->

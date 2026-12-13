@@ -18,7 +18,7 @@
         ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 4px; }
     </style>
 </head>
-<body class="bg-[#F8FAFC] text-gray-900 antialiased selection:bg-red-500 selection:text-white flex h-screen overflow-x-hidden"
+<body class="bg-[#F8FAFC] text-gray-900 antialiased selection:bg-red-500 selection:text-white flex h-screen overflow-x-clip"
       x-data="{ sidebarOpen: false }">
 
     <!-- SIDEBAR NAVIGATION (DESKTOP & MOBILE) -->
