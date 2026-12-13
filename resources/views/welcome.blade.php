@@ -379,7 +379,7 @@
     @endauth
 
     <!-- Main Navbar -->
-    <nav x-data="{ mobileSearchOpen: false }" class="bg-white/95 backdrop-blur-md border-b border-gray-100 sticky top-0 z-40 transition-all duration-300" style="position: -webkit-sticky; position: sticky; top: 0; z-index: 40;">
+    <nav data-fixed-navbar x-data="{ mobileSearchOpen: false }" class="bg-white/95 backdrop-blur-md border-b border-gray-100 fixed top-0 left-0 right-0 z-50 top-0 z-40 transition-all duration-300" style="position: fixed !important; top: 0 !important; left: 0 !important; right: 0 !important; width: 100% !important; z-index: 9999 !important;">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-20">
 
@@ -1641,5 +1641,17 @@
             </div>
         </div>
     </footer>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const nav = document.querySelector("nav[data-fixed-navbar]");
+    if (!nav) return;
+    const spacer = document.createElement("div");
+    spacer.setAttribute("aria-hidden", "true");
+    const syncSpacer = () => { spacer.style.height = nav.offsetHeight + "px"; };
+    nav.parentNode.insertBefore(spacer, nav.nextSibling);
+    syncSpacer();
+    window.addEventListener("resize", syncSpacer);
+});
+</script>
 </body>
 </html>

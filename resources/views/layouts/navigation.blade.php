@@ -1,4 +1,4 @@
-<nav x-data="{ open: false }" class="bg-white border-b border-gray-100 shadow-sm sticky top-0 z-50" style="position: -webkit-sticky; position: sticky; top: 0; z-index: 40;">
+<nav data-fixed-navbar x-data="{ open: false }" class="bg-white border-b border-gray-100 shadow-sm fixed top-0 left-0 right-0 z-50 top-0 z-50" style="position: fixed !important; top: 0 !important; left: 0 !important; right: 0 !important; width: 100% !important; z-index: 9999 !important;">
     <!-- Primary Navigation Menu -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between h-20">
@@ -161,3 +161,15 @@
         </div>
     </div>
 </nav>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const nav = document.querySelector("nav[data-fixed-navbar]");
+    if (!nav) return;
+    const spacer = document.createElement("div");
+    spacer.setAttribute("aria-hidden", "true");
+    const syncSpacer = () => { spacer.style.height = nav.offsetHeight + "px"; };
+    nav.parentNode.insertBefore(spacer, nav.nextSibling);
+    syncSpacer();
+    window.addEventListener("resize", syncSpacer);
+});
+</script>
