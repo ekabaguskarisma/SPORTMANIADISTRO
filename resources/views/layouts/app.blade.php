@@ -180,12 +180,30 @@
 document.addEventListener("DOMContentLoaded", function () {
     const nav = document.querySelector("nav[data-fixed-navbar]");
     if (!nav) return;
+
+    // Cari top bar promo hitam jika berada tepat sebelum <nav>
+    const prevEl = nav.previousElementSibling;
+    const hasTopBar = prevEl && prevEl.tagName !== "SCRIPT" && prevEl.offsetHeight > 0 && prevEl.offsetHeight < 70;
+
+    // Buat spacer khusus setinggi <nav> tepat di bawah top bar (atau di atas nav)
     const spacer = document.createElement("div");
     spacer.setAttribute("aria-hidden", "true");
-    const syncSpacer = () => { spacer.style.height = nav.offsetHeight + "px"; };
-    nav.parentNode.insertBefore(spacer, nav.nextSibling);
-    syncSpacer();
-    window.addEventListener("resize", syncSpacer);
+    nav.parentNode.insertBefore(spacer, nav);
+
+    const updateLayout = () => {
+        spacer.style.height = nav.offsetHeight + "px";
+        if (hasTopBar) {
+            const rect = prevEl.getBoundingClientRect();
+            const visibleTopBarHeight = Math.max(0, rect.bottom);
+            nav.style.setProperty("top", visibleTopBarHeight + "px", "important");
+        } else {
+            nav.style.setProperty("top", "0px", "important");
+        }
+    };
+
+    updateLayout();
+    window.addEventListener("scroll", updateLayout, { passive: true });
+    window.addEventListener("resize", updateLayout);
 });
 </script>
 </body>
